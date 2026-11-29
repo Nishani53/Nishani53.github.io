@@ -564,13 +564,13 @@ def main() -> None:
     render("cv.html", "/cv/", title="CV", sections=load_cv(),
            description="Education, research positions, publications, talks, teaching and awards. Forest economist trained in Nepal and the United States.", pubs=pubs, talks=talks, teaching=teaching)
     for p in pubs:
-        render("item.html", p["url"], title=p["title"], item=p, section=("Writing", "/writing/") if p["kind"] == "oped" else ("Research", "/publications/"))
+        render("item.html", p["url"], title=p["title"], item=p, section=("Writing", "/writing/") if p["kind"] == "oped" else ("Research", "/publications/"), share=True)
     for t in talks:
         render("item.html", t["url"], title=t["short_title"], item=t, section=("Talks", "/talks/"))
     for t in teaching:
         render("item.html", t["url"], title=t["title"], item=t, section=("Teaching", "/teaching/"))
     for p in posts:
-        render("item.html", p["url"], title=p["title"], item=p, section=("Writing", "/writing/"), essay=True)
+        render("item.html", p["url"], title=p["title"], item=p, section=("Writing", "/writing/"), essay=True, share=True)
     if site.get("visitors_api"):
         render("visitors.html", "/visitors/", title="Visitors around the world",
                description="Where visitors to this site come from: countries, cities and a live globe.")

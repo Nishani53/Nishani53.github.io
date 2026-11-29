@@ -212,3 +212,21 @@
     x0 = null;
   });
 })();
+
+// Share buttons on papers, op-eds and essays: "Copy link", and the phone's own share menu where available.
+(() => {
+  document.querySelectorAll(".share").forEach((box) => {
+    const copy = box.querySelector("[data-copy]");
+    if (copy) copy.addEventListener("click", () => {
+      const url = copy.dataset.copy, label = copy.querySelector("span");
+      const done = () => { label.textContent = "Copied!"; setTimeout(() => { label.textContent = "Copy link"; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => window.prompt("Copy this link:", url));
+      else window.prompt("Copy this link:", url);
+    });
+    const native = box.querySelector(".share-native");
+    if (native && navigator.share) {
+      native.hidden = false;
+      native.addEventListener("click", () => navigator.share({ title: document.title, url: copy ? copy.dataset.copy : location.href }).catch(() => {}));
+    }
+  });
+})();

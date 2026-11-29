@@ -17,6 +17,7 @@
   <div class="wrap narrow prose">
     {{ item.html|safe }}
     {% if item.citation %}<p class="citation"><strong>Cite as:</strong> {{ item.citation|striptags }}</p>{% endif %}
+    {% if share %}{% include "_share.html" %}{% endif %}
   </div>
 </article>
 {% endblock %}
