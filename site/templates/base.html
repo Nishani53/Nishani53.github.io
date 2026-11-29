@@ -23,6 +23,7 @@
   <meta name="twitter:image" content="{{ share_img }}">
   {% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
   <meta name="theme-color" content="#1e6b4e">
+  <script>(function(){var s=["winter","winter","spring","spring","spring","summer","summer","summer","autumn","autumn","autumn","winter"][new Date().getMonth()];try{var q=new URLSearchParams(location.search).get("season");if(/^(winter|spring|summer|autumn)$/.test(q))s=q}catch(e){}document.documentElement.dataset.season=s})();</script>
   <script>try{var t=localStorage.getItem("theme");if(t||matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme=t||"dark"}catch(e){}</script>
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/images/favicon-32x32.png" sizes="32x32">
@@ -74,7 +75,7 @@
 
   <div class="grove" id="grove" title="Click to plant a tree">
     <canvas id="grove-canvas" aria-hidden="true"></canvas>
-    <p class="grove-note" aria-live="polite">Click anywhere here to plant a tree. <strong id="grove-count"></strong> <button type="button" class="grove-clear" id="grove-clear" hidden>Clear</button></p>
+    <p class="grove-note" aria-live="polite"><span class="season-tag"></span> Click anywhere here to plant a tree. <strong id="grove-count"></strong> <button type="button" class="grove-clear" id="grove-clear" hidden>Clear</button></p>
   </div>
   <footer class="foot">
     <div class="wrap foot-inner">

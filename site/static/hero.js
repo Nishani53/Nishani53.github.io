@@ -20,7 +20,7 @@
     return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
   }
   function readColors() {
-    C.stand = rgb("--forest"); C.route = rgb("--forest"); C.log = rgb("--sap"); C.mill = rgb("--ink"); C.ring = rgb("--sky");
+    C.stand = rgb("--stand"); C.route = rgb("--forest"); C.log = rgb("--sap"); C.mill = rgb("--ink"); C.ring = rgb("--sky");
   }
   readColors();
   addEventListener("themechange", () => { readColors(); if (reduce) draw(0); });

@@ -158,6 +158,7 @@
         : "Counting has just started.";
       globe.setPoints(s.points);
       homeBox.classList.add("ready");
+      dispatchEvent(new CustomEvent("visitors:summary", { detail: s }));
     }).catch(() => { homeBox.hidden = true; });
   }
 

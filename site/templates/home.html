@@ -38,6 +38,17 @@
       <p class="intro-links"><a href="/cv/">Read the CV</a><a href="{{ site.cv_pdf|enc }}">Download CV (PDF)</a><a href="/publications/">Research</a></p>
     </div>
   </div>
+  <div class="wrap">
+    <ul class="numbers" aria-label="At a glance">
+      <li><strong data-count="{{ counts.papers }}">{{ counts.papers }}</strong><span>peer-reviewed papers</span></li>
+      <li><strong data-count="{{ counts.opeds }}">{{ counts.opeds }}</strong><span>op-eds in {{ counts.newspapers }} newspapers</span></li>
+      <li><strong data-count="{{ counts.talks }}">{{ counts.talks }}</strong><span>talks and posters</span></li>
+      <li><strong data-count="{{ counts.awards }}">{{ counts.awards }}</strong><span>awards, grants and fellowships</span></li>
+      {% if counts.citations %}<li><strong data-count="{{ counts.citations }}">{{ counts.citations }}</strong><span>citations so far</span></li>
+      {% else %}<li><strong data-count="{{ counts.universities }}">{{ counts.universities }}</strong><span>universities, in Nepal and the US</span></li>{% endif %}
+      {% if site.visitors_api %}<li id="num-countries" hidden><strong data-count="0">0</strong><span>countries my readers come from</span></li>{% endif %}
+    </ul>
+  </div>
 </section>
 
 <section class="band tint" aria-labelledby="print-h">

@@ -30,6 +30,61 @@
     if (openGroup) openGroup.querySelector(".nav-top").focus();
   });
 
+  // things glide into view as you scroll (skipped for people who prefer less motion)
+  const motionOK = !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
+  if (motionOK) {
+    const SELECT = [".intro .portrait", ".intro-text", ".section-head", ".outlets li", ".game-side", ".board", ".themes-side", ".theme",
+      ".atlas-wrap", ".journey li", ".pstrip", ".strip-track", ".numbers li", ".contact .wrap > *", ".r-card", ".entries > li",
+      ".pchapter .prail", ".pcard", ".aw-year", ".vcards li", ".vtable", ".bsky-profile", ".album", ".cv-section", ".year-block",
+      ".latest-list li", ".vhome-text", ".vglobe-box"].join(",");
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.classList.add("in");
+    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    const seen = new Map();
+    document.querySelectorAll(SELECT).forEach((el) => {
+      if (el.closest(".hero, .nav, .palette, .lightbox")) return;
+      const parent = el.parentElement, i = seen.get(parent) || 0;   // stagger siblings: 0, 70, 140 ms...
+      seen.set(parent, i + 1);
+      el.style.setProperty("--rv-d", Math.min(i, 6) * 70 + "ms");
+      el.classList.add("rv");
+      // once it has arrived, give the element back its own hover effects
+      el.addEventListener("transitionend", function done(ev) {
+        if (ev.target !== el || ev.propertyName !== "opacity") return;
+        el.classList.remove("rv", "in"); el.style.removeProperty("--rv-d"); el.removeEventListener("transitionend", done);
+      });
+      io.observe(el);
+    });
+  }
+
+  // numbers that count up when they come into view (home page "at a glance")
+  const counters = document.querySelectorAll("[data-count]");
+  const countUp = (el) => {
+    const target = +el.dataset.count, fmt = new Intl.NumberFormat("en-US");
+    if (!motionOK || !target) { el.textContent = fmt.format(target); return; }
+    const t0 = performance.now(), dur = 1400 + Math.min(target, 400) * 2;
+    (function step(now) {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt.format(Math.round(target * e));
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  };
+  if (counters.length) {
+    const co = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { co.unobserve(e.target); countUp(e.target); }
+    }), { threshold: 0.6 });
+    counters.forEach((el) => { if (motionOK) el.textContent = "0"; co.observe(el); });
+  }
+  // the live "countries" number arrives from the visitor counter (globe.js)
+  addEventListener("visitors:summary", (e) => {
+    const li = document.getElementById("num-countries");
+    if (!li || !e.detail || !e.detail.countries) return;
+    const el = li.querySelector("strong");
+    el.dataset.count = e.detail.countries; li.hidden = false;
+    countUp(el);
+  });
+
   // light / dark mode
   const themeBtn = document.querySelector(".theme-btn");
   if (themeBtn) themeBtn.addEventListener("click", () => {

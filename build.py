@@ -544,8 +544,7 @@ def main() -> None:
     pages: list[str] = []
     game_paper = next((p for p in articles if "mass timber processing facilities in Michigan" in p["title"]), None)
     render("home.html", "/", outlets=outlets, themes=site.get("themes", []), articles=articles, game_paper=game_paper,
-           map_points=json.dumps(map_points), map_route=json.dumps(route, ensure_ascii=False), strip=strip, latest=news[:3], counts=dict(papers=len(articles), opeds=len(opeds),
-           talks=len(talks), countries=3), latest_writing=writing[:4])
+           map_points=json.dumps(map_points), map_route=json.dumps(route, ensure_ascii=False), strip=strip, latest=news[:3], counts=dict(papers=len(articles), opeds=len(opeds), talks=len(talks), countries=3, newspapers=len(outlets), awards=len(awards), citations=total_citations, universities=4), latest_writing=writing[:4])
     render("research.html", "/publications/", title="Research", pubs=pubs, total_citations=total_citations,
            description="Where wood can be processed, who competes for it, how mill closures and forest rules change harvests and prices, and what insect outbreaks put at risk.", themes=site.get("themes", []), articles=articles)
     render("writing.html", "/writing/", title="Writing", writing=writing,
