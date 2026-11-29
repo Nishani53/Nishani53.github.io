@@ -1,0 +1,16 @@
+{% if latest %}
+<section class="latest" aria-labelledby="latest-h">
+  <div class="wrap latest-inner">
+    <h2 id="latest-h" class="latest-label"><span class="live" aria-hidden="true"></span>Latest</h2>
+    <ul class="latest-list">
+      {% for n in latest %}
+      <li><a href="{{ n.url }}"{% if n.external %} target="_blank" rel="noopener"{% endif %}>
+        <span class="latest-meta"><time datetime="{{ n.date.isoformat() }}">{{ n.date.strftime("%b %Y") }}</time> · {{ n.label }}{% if n.where %}, {{ n.where }}{% endif %}</span>
+        <span class="latest-text">{{ n.text }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+    <a class="latest-all" href="/news/">All news <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+{% endif %}

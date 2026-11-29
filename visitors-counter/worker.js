@@ -12,6 +12,8 @@
 //   GET  /stats?start=&end=        everything for the visitors page (dates YYYY-MM-DD, UTC, optional)
 
 const ALLOWED_ORIGINS = [
+  "https://khanalnaresh.com.np",
+  "https://www.khanalnaresh.com.np",
   "https://nishani53.github.io",
   "http://localhost:8000",
   "http://127.0.0.1:8000",

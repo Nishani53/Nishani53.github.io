@@ -1,0 +1,2 @@
+{# "Cited by N" badge; expects p (a paper) #}
+{% if p.cited_by %}<a class="cited" href="{{ p.openalex or ('https://doi.org/' ~ p.doi) }}" target="_blank" rel="noopener" title="Citation count from OpenAlex, updated when the site is rebuilt">Cited by {{ p.cited_by }}</a>{% endif %}

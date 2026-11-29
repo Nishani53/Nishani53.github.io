@@ -19,7 +19,7 @@
       <div class="entry-main">
         <span class="entry-kind k-{{ w.kind }}">{{ label }}{% if w.kind == "oped" %}, {{ w.outlet }}{% endif %}</span>
         <a class="entry-title" href="{{ w.url }}">{{ w.title|replace("Opinion: ", "") }}</a>
-        {% if w.kind != "essay" and w.kind != "oped" %}<span class="entry-venue">{{ w.venue }}</span>{% endif %}
+        {% if w.kind != "essay" and w.kind != "oped" %}<span class="entry-venue">{{ w.venue }}</span>{% set p = w %}{% include "_cited.html" %}{% endif %}
         <p class="entry-sum">{{ w.summary }}</p>
       </div>
       {% if w.link %}<a class="entry-out" href="{{ w.link }}" target="_blank" rel="noopener">{{ "Read in " ~ w.outlet if w.kind == "oped" else ("Read thesis" if w.kind == "thesis" else "Read paper") }}</a>{% endif %}

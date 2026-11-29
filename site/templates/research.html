@@ -33,13 +33,14 @@
   </div>
 
   <h2 class="big-h">Peer-reviewed publications</h2>
+  {% if total_citations %}<p class="cite-total">Cited {{ total_citations }} {{ "time" if total_citations == 1 else "times" }} so far, according to <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>. Counts update each time the site is rebuilt.</p>{% endif %}
   <ol class="entries">
     {% for p in articles %}
     <li class="entry">
       <span class="entry-year">{{ p.date.year }}</span>
       <div class="entry-main">
         <a class="entry-title" href="{{ p.url }}">{{ p.title }}</a>
-        <span class="entry-venue">{{ p.venue }}</span>
+        <span class="entry-venue">{{ p.venue }}</span>{% include "_cited.html" %}
         <p class="entry-sum">{{ p.summary }}</p>
       </div>
       {% if p.link %}<a class="entry-out" href="{{ p.link }}" target="_blank" rel="noopener">Read paper</a>{% endif %}

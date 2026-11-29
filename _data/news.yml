@@ -1,0 +1,11 @@
+# News that isn't a paper, op-ed, essay or talk: a new position, an award, an interview,
+# a media mention... Papers, op-eds, essays and talks appear in the news on their own.
+#
+# Add one line per item, newest anywhere (the site sorts them). "url" is optional.
+#   kind: news, award or media
+#
+# items:
+#   - {date: 2026-12-15, kind: award, text: "Received the ... award from ...", url: "https://..."}
+#   - {date: 2026-11-02, kind: media, text: "Interviewed by Maine Public about spruce budworm", url: "https://..."}
+
+items: []

@@ -80,11 +80,13 @@ chapters:
     text: Where I now study spruce budworm, wood supply and what an outbreak would put at risk for Maine's mills.
     people:
       - name: Adam Daigneault
+        photo: /images/people/adam-daigneault.jpg
         title: Director, School of Forest Resources · E.L. Giddings Associate Professor of Forest Policy & Economics
         text: Builds models of how policy and markets shape Maine's forest economy, timber supply and forest carbon, and heads UMaine's Forest Policy and Economics Lab.
         url: https://umaine.edu/forestpolicy/labmembers/
         link: Lab page
       - name: Jianheng Zhao
+        photo: /images/people/jianheng-zhao.jpg
         title: Postdoctoral Researcher, School of Forest Resources
         text: Models Maine's timber supply, landowner harvest decisions and forest carbon under different futures.
         url: https://umaine.edu/forestpolicy/labmembers/
@@ -97,7 +99,14 @@ collaborators:
     text: Builds Bayesian models of forests across space and time. Co-author on both Michigan papers.
     url: https://elliotshannon.github.io/
     link: Website
+  - name: John S. Hogland
+    photo: /images/people/john-hogland.jpg
+    title: Research Forester, USDA Forest Service, Rocky Mountain Research Station
+    text: Builds spatial, statistical and machine-learning tools for remote sensing and natural resources. Co-author on the eastern Oregon mass timber study.
+    url: https://research.fs.usda.gov/about/people/john.s.hogland
+    link: Forest Service profile
   - name: Roshni Sharma
+    photo: /images/people/roshni-sharma.jpg
     title: Graduate Student, School of Forest Resources, University of Maine
     text: Fellow graduate researcher at UMaine's School of Forest Resources.
     url: https://www.linkedin.com/in/roshni-sharma1/

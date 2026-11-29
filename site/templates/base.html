@@ -5,9 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }} | {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ description or site.description }}">
+  {% set page_abs = site.url ~ base ~ page_url %}
+  {% set share_img = (site.url ~ base ~ "/assets/og/" ~ og_image) if og_image else (site.url ~ base ~ site.portrait|enc) %}
+  {% if page_url != "/404.html" %}<link rel="canonical" href="{{ page_abs }}">{% endif %}
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:type" content="{{ og_type or 'website' }}">
+  <meta property="og:url" content="{{ page_abs }}">
   <meta property="og:title" content="{{ title or site.title }}">
   <meta property="og:description" content="{{ description or site.description }}">
-  <meta property="og:image" content="{{ site.url }}{{ site.portrait|enc }}">
+  <meta property="og:image" content="{{ share_img }}">
+  {% if og_image %}<meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">{% endif %}
+  <meta property="og:image:alt" content="{{ title or site.title }}">
+  <meta name="twitter:card" content="{{ 'summary_large_image' if og_image else 'summary' }}">
+  <meta name="twitter:title" content="{{ title or site.title }}">
+  <meta name="twitter:description" content="{{ description or site.description }}">
+  <meta name="twitter:image" content="{{ share_img }}">
+  {% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
   <meta name="theme-color" content="#1e6b4e">
   <script>try{var t=localStorage.getItem("theme");if(t||matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme=t||"dark"}catch(e){}</script>
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">

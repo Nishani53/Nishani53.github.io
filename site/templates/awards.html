@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+{% set grants = awards|selectattr("kind", "equalto", "Grant")|list %}
+{% set fellows = awards|selectattr("kind", "equalto", "Fellowship")|list %}
+{% set prizes = awards|selectattr("kind", "equalto", "Award")|list %}
+<section class="page-head wrap">
+  <h1>Awards</h1>
+  <p class="lede">Fellowships, research grants and prizes, from the Institute of Forestry in Pokhara to Michigan State and Oregon State.</p>
+  <ul class="pstats" aria-label="At a glance">
+    <li><strong>{{ grants|length }}</strong> research grants</li>
+    <li><strong>{{ fellows|length }}</strong> fellowships and scholarships</li>
+    <li><strong>{{ prizes|length }}</strong> awards and prizes</li>
+  </ul>
+</section>
+
+<section class="wrap awards-wrap">
+  {% for year, group in awards|groupby("year")|reverse %}
+  <div class="aw-year">
+    <h2 class="aw-y">{{ year }}</h2>
+    <ul class="aw-list">
+      {% for a in group %}
+      <li class="aw-card" data-accent="{{ {'Grant': 'forest', 'Fellowship': 'sky', 'Award': 'sap'}[a.kind] }}">
+        <span class="aw-kind">{{ a.kind }}</span>
+        <h3>{{ a.title }}</h3>
+        {% if a.org %}<p class="aw-org">{{ a.org }}</p>{% endif %}
+        {% if a.amount %}<span class="aw-amount">{{ a.amount }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+  <p class="vnote aw-note">This list comes from the Awards and Grants section of my <a href="/cv/">CV</a>.</p>
+</section>
+{% endblock %}

@@ -28,5 +28,20 @@ counter on Cloudflare (see `visitors-counter/README.md`). Its address is `visito
 Numbers refresh about every 10 minutes. To stop counting your own visits, tick
 "Don't count my own visits from this browser" at the bottom of `/visitors/` (once per browser).
 
+## News, awards, people and the moving map
+- **Latest news / News and media page:** papers, op-eds, essays and talks appear on their own.
+  For anything else (a new job, an award, an interview) add one line to `_data/news.yml`.
+- **Awards page:** made from the "AWARDS & GRANTS" list in `_pages/cv.md`. Edit the CV and the page follows.
+- **People page:** `_data/people.yml`. Photos go in `images/people/`.
+- **Moving map route:** the `route:` list at the bottom of `_data/places.yml`.
+
+## Citation counts and link previews
+- "Cited by N" comes from OpenAlex (free) each time the site is rebuilt, for papers whose link is a DOI.
+- Every page gets its own preview picture for LinkedIn, Bluesky and email, drawn automatically.
+
+## Your own domain
+`url:` in `_data/site.yml` is the site's main address. Change it to `https://khanalnaresh.com.np`
+once that domain is connected (Settings → Pages → Custom domain).
+
 ## Going back to the old design
 Settings → Pages → Source: "Deploy from a branch". The old Jekyll files are still in the repository.

@@ -9,6 +9,7 @@
       {% if item.venue %}<span>{{ item.venue }}</span>{% endif %}
       {% if item.location %}<span>{{ item.location }}</span>{% endif %}
       <span>{{ item.date|nice }}</span>
+      {% if item.cited_by %}<span><a href="{{ item.openalex or ('https://doi.org/' ~ item.doi) }}" target="_blank" rel="noopener">Cited by {{ item.cited_by }}</a> (OpenAlex)</span>{% endif %}
       {% if essay %}<span class="read-time">{{ item.minutes }} min read</span>{% endif %}
     </p>
     {% if item.link %}<a class="btn" href="{{ item.link }}" target="_blank" rel="noopener">{{ "Read it in " ~ item.outlet if item.outlet else "Read the full paper" }}</a>{% endif %}

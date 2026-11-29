@@ -1,6 +1,7 @@
 # Settings for the new site design (used by build.py).
 name: Naresh Khanal
 title: Naresh Khanal | Forest Economist
+# The site's main address. After switching to your own domain, change this to https://khanalnaresh.com.np
 url: https://nishani53.github.io
 description: Forest economist studying how wood moves from forests to mills and markets, and how mills, policy and forest disturbance shape harvests, prices and rural economies.
 tagline: Forest economist. I study how mills, markets, policy and disturbance shape what happens in working forests.
@@ -27,6 +28,8 @@ nav:
     children:
       - {label: "CV", url: "/cv/", note: "Education, positions and awards"}
       - {label: "People", url: "/people/", note: "Mentors and collaborators"}
+      - {label: "Awards", url: "/awards/", note: "Grants, fellowships and prizes"}
+      - {label: "News and media", url: "/news/", note: "Latest papers, op-eds and talks"}
       - {label: "Gallery", url: "/photographs/", note: "Photos from the field"}
       - {label: "Visitors", url: "/visitors/", note: "Readers around the world", needs: visitors_api}
   - label: Research

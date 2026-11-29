@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head wrap">
+  <h1>News and media</h1>
+  <p class="lede">Papers, op-eds, essays and talks, newest first. My op-eds have run in {{ outlets|length }} newspapers across the United States, Canada and Nepal.</p>
+  <div class="filters" role="group" aria-label="Show">
+    {% set kinds = [("", "Everything"), ("paper", "Papers"), ("oped", "Op-eds"), ("essay", "Essays"), ("talk", "Talks"), ("award", "Awards"), ("media", "In the media"), ("news", "News")] %}
+    {% for k, label in kinds %}
+    {% set n = news|length if not k else news|selectattr("kind", "equalto", k)|list|length %}
+    {% if n %}<button type="button" class="filter" data-filter="{{ k }}" aria-pressed="{{ 'true' if not k else 'false' }}">{{ label }} <span>{{ n }}</span></button>{% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap news-wrap">
+  <ol class="entries news-list" data-filterable>
+    {% for n in news %}
+    <li class="entry" data-kind="{{ n.kind }}">
+      <span class="entry-year"><time datetime="{{ n.date.isoformat() }}">{{ n.date.strftime("%b %Y") }}</time></span>
+      <div class="entry-main">
+        <span class="entry-kind nk-{{ n.kind }}">{{ n.label }}{% if n.where %}, {{ n.where }}{% endif %}</span>
+        {% if n.url %}<a class="entry-title" href="{{ n.url }}"{% if n.external %} target="_blank" rel="noopener"{% endif %}>{{ n.text }}</a>{% else %}<span class="entry-title">{{ n.text }}</span>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="band tint" aria-labelledby="print-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="print-h">In print</h2>
+      <p>Newspapers that have published my op-eds, with the latest piece in each.</p>
+    </div>
+    <ol class="outlets">
+      {% for p in outlets %}
+      <li>
+        <a href="{{ p.link or p.url }}" target="_blank" rel="noopener">
+          <span class="outlet">{{ p.outlet }}</span>
+          <span class="headline">{{ p.title|replace("Opinion: ", "") }}</span>
+          <span class="when">{{ p.date|month }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endblock %}

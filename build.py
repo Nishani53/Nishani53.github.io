@@ -35,6 +35,9 @@ import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+sys.path.insert(0, str(Path(__file__).parent / "site"))
+from share_image import ShareImages  # noqa: E402  (draws the link-preview pictures)
+
 ROOT = Path(__file__).parent
 OUT = ROOT / "_site"
 CACHE = ROOT / ".cache" / "images"
@@ -132,6 +135,43 @@ def load_collection(folder: str, default_prefix: str) -> list[dict]:
     return sorted(items, key=lambda x: x["date"], reverse=True)
 
 
+DOI = re.compile(r"10\.\d{4,9}/[^\s?#]+")
+
+
+def add_citations(pubs: list[dict], email: str) -> None:
+    """Adds "cited_by" (a number) to papers with a DOI, using OpenAlex (free, no account needed).
+
+    The numbers are saved in .cache/citations.json. If OpenAlex can't be reached, the last saved
+    numbers are used, so the site still builds. Set SITE_OFFLINE=1 to skip looking them up.
+    """
+    import urllib.request
+    store = ROOT / ".cache" / "citations.json"
+    saved = json.loads(store.read_text()) if store.exists() else {}
+    offline = os.environ.get("SITE_OFFLINE") == "1"
+    for p in pubs:
+        m = DOI.search(p.get("link") or "")
+        if not m or p.get("kind") not in ("article", "contribution"):
+            continue
+        doi = m.group(0).rstrip(".").lower()
+        p["doi"] = doi
+        if not offline:
+            try:
+                req = urllib.request.Request(
+                    f"https://api.openalex.org/works/doi:{doi}?select=id,cited_by_count&mailto={quote(email)}",
+                    headers={"User-Agent": f"personal-website-build (mailto:{email})"})
+                with urllib.request.urlopen(req, timeout=12) as r:
+                    work = json.load(r)
+                saved[doi] = {"n": int(work.get("cited_by_count") or 0), "id": work.get("id", ""),
+                              "checked": date.today().isoformat()}
+            except Exception as exc:  # noqa: BLE001 - keep the old number
+                print(f"  ! citations: could not check {doi} ({exc.__class__.__name__}); using the last saved number")
+        if doi in saved:
+            p["cited_by"] = saved[doi]["n"]
+            p["openalex"] = saved[doi].get("id", "")
+    store.parent.mkdir(parents=True, exist_ok=True)
+    store.write_text(json.dumps(saved, indent=1))
+
+
 def outlet_name(venue: str) -> str:
     """'The Oregonian/OregonLive (Portland Oregon)' -> 'The Oregonian'."""
     v = re.sub(r"\s*\(.*?\)", "", venue)
@@ -214,6 +254,107 @@ def optimize_images() -> dict[str, str]:
     return thumbs
 
 
+def _ld(data: dict) -> str:
+    """JSON-LD for a <script> tag (safe against a stray </script> in the text)."""
+    return json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
+
+
+def person_jsonld(site: dict, people: dict | None) -> str:
+    """Tells Google who the site is about (name, job, university, profiles)."""
+    return _ld({
+        "@context": "https://schema.org", "@type": "Person",
+        "name": site["name"], "url": site["url"] + BASE + "/", "image": site["url"] + BASE + encode_path(site["portrait"]),
+        "jobTitle": "Forest economist", "description": site.get("description", ""), "email": "mailto:" + site.get("email", ""),
+        "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Maine", "department": "School of Forest Resources"},
+        "alumniOf": [{"@type": "CollegeOrUniversity", "name": n} for n in
+                     ["Oregon State University", "Michigan State University", "Tribhuvan University"]],
+        "knowsAbout": ["Forest economics", "Mass timber", "Timber markets", "Forest policy", "Input-output analysis",
+                       "Facility location", "Spruce budworm"],
+        "sameAs": [l["url"] for l in site.get("links", [])],
+    })
+
+
+AUTHOR = re.compile(r"([A-Z][A-Za-z'\-]+), ((?:[A-Z]\.\s?)+)")
+
+
+def work_jsonld(item: dict, site: dict, url: str) -> str | None:
+    """Tells Google about one paper, thesis, op-ed or essay, with its authors."""
+    kind = item.get("kind")
+    if kind not in ("article", "thesis", "oped", "essay"):
+        return None   # talks, teaching and "acknowledged contributor" items get none
+    me = {"@type": "Person", "name": site["name"], "url": site["url"] + BASE + "/"}
+    authors = [me]
+    cite = re.sub(r"<[^>]+>", "", str(item.get("citation") or ""))
+    found = AUTHOR.findall(cite.split("(")[0])
+    if found:
+        authors = [me if last == "Khanal" else {"@type": "Person", "name": f"{first.strip()} {last}"}
+                   for last, first in found]
+    data = {
+        "@context": "https://schema.org",
+        "@type": {"article": "ScholarlyArticle", "thesis": "Thesis", "oped": "OpinionNewsArticle", "essay": "BlogPosting"}[kind],
+        "headline": item["title"][:110], "name": item["title"], "datePublished": item["date"].isoformat(),
+        "author": authors, "url": site["url"] + BASE + url, "description": item.get("summary", ""),
+    }
+    if item.get("venue"):
+        data["publisher" if kind == "oped" else "isPartOf"] = (
+            {"@type": "Organization", "name": item.get("outlet") or item["venue"]} if kind == "oped"
+            else {"@type": "Periodical" if kind == "article" else "CollegeOrUniversity", "name": item["venue"]})
+    if item.get("link"):
+        data["sameAs"] = item["link"]
+    return _ld(data)
+
+
+def build_news(pubs: list[dict], posts: list[dict], talks: list[dict]) -> list[dict]:
+    """One timeline of papers, op-eds, essays, theses and talks, plus extra items from _data/news.yml."""
+    news = []
+    labels = {"article": ("paper", "New paper"), "oped": ("oped", "Op-ed"), "thesis": ("paper", "Thesis")}
+    for p in pubs:
+        if p["kind"] in labels:
+            kind, label = labels[p["kind"]]
+            where = p.get("outlet") if p["kind"] == "oped" else p.get("venue")
+            news.append({"date": p["date"], "kind": kind, "label": label, "where": where, "text": p["title"].replace("Opinion: ", ""), "url": p["url"]})
+    for p in posts:
+        news.append({"date": p["date"], "kind": "essay", "label": "Essay", "where": "", "text": p["title"], "url": p["url"]})
+    for t in talks:
+        news.append({"date": t["date"], "kind": "talk", "label": t["format"], "where": t.get("venue", ""), "text": t["short_title"], "url": t["url"]})
+    path = ROOT / "_data" / "news.yml"
+    extra = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("items") or [] if path.exists() else []
+    names = {"award": "Award", "media": "In the media", "news": "News"}
+    for x in extra:
+        kind = str(x.get("kind") or "news").lower()
+        news.append({"date": as_date(x.get("date")), "kind": "news" if kind not in names else kind,
+                     "label": names.get(kind, "News"), "where": x.get("where", ""), "text": str(x.get("text", "")),
+                     "url": clean_url(x.get("url")), "external": bool(x.get("url"))})
+    return sorted(news, key=lambda n: n["date"], reverse=True)
+
+
+AWARD = re.compile(r"^\*\s+\*\*(?P<year>[\d\-–]+):\s*(?P<title>.+?)\*\*,?\s*(?P<rest>.*)$")
+MONEY = re.compile(r"\(([^()]*(?:\$|NRs|JPY|£|€|%)[^()]*)\)\s*\.?\s*$")
+
+
+def load_awards() -> list[dict]:
+    """Reads the "Awards & Grants" list from _pages/cv.md, so the CV and the Awards page always match."""
+    body = read_doc(ROOT / "_pages" / "cv.md")["_body"]
+    m = re.search(r"^AWARDS[^\n]*\n=+\s*\n(.*?)(?=^\S[^\n]*\n=+\s*$)", body, flags=re.M | re.S)
+    if not m:
+        return []
+    awards = []
+    for line in m.group(1).splitlines():
+        a = AWARD.match(line.strip())
+        if not a:
+            continue
+        title, rest = a.group("title").strip(), a.group("rest").strip()
+        money = MONEY.search(rest)
+        amount = re.sub(r"^NRs[.:]?\s*", "NRs ", money.group(1).strip()) if money else ""
+        org = (rest[: money.start()] if money else rest).strip().rstrip(".,").strip()
+        t = title.lower()
+        kind = ("Fellowship" if re.search(r"fellowship|scholarship", t) else
+                "Award" if re.search(r"award|place|runner|prize|competition", t) else
+                "Grant" if re.search(r"grant|fund", t) else "Award")
+        awards.append({"year": a.group("year"), "title": title, "org": org, "amount": amount, "kind": kind})
+    return awards
+
+
 def load_people() -> dict | None:
     """Mentors and collaborators from _data/people.yml (the People page)."""
     path = ROOT / "_data" / "people.yml"
@@ -288,7 +429,9 @@ def main() -> None:
         if p["kind"] == "oped":
             p["outlet"] = outlet_name(p["venue"])
 
+    add_citations(pubs, site.get("email", ""))
     articles = [p for p in pubs if p["kind"] == "article"]
+    total_citations = sum(p.get("cited_by", 0) for p in articles)
     opeds = [p for p in pubs if p["kind"] == "oped"]
     writing = sorted(pubs + posts, key=lambda x: x["date"], reverse=True)
 
@@ -355,6 +498,9 @@ def main() -> None:
         if want in thumbs:
             strip.append({"full": encode_path(want), "thumb": encode_path(thumbs[want])})
 
+    news = build_news(pubs, posts, talks)
+    awards = load_awards()
+
     env = Environment(loader=FileSystemLoader(THEME / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
     env.filters["enc"] = encode_path
@@ -363,24 +509,56 @@ def main() -> None:
     env.globals.update(site=site, year=date.today().year, thumbs=thumbs, base=BASE, people=people,
                        asset_version=hashlib.sha1(b"".join(p.read_bytes() for p in sorted((THEME / "static").glob("*.*")) if p.is_file())).hexdigest()[:8])
 
+    shares = ShareImages(THEME, ROOT / ".cache" / "og", ROOT / str(site.get("portrait", "")).lstrip("/"),
+                         re.sub(r"^https?://", "", site["url"]).rstrip("/") + BASE)
+    kind_label = {"article": "Peer-reviewed article", "thesis": "Thesis", "oped": "Op-ed", "essay": "Essay",
+                  "contribution": "Contribution"}
+
+    def page_meta(url: str, ctx: dict) -> dict:
+        """Share image and Google structured data for one page."""
+        item = ctx.get("item")
+        if url == "/404.html":
+            return {}
+        if url == "/":
+            img = shares.make(OUT / "assets" / "og", "home", site["name"], "Forest economist · University of Maine",
+                              site.get("tagline", "").split(". ", 1)[-1], portrait=True)
+            return {"og_image": img, "jsonld": person_jsonld(site, people)}
+        if item:
+            kind = kind_label.get(item.get("kind")) or item.get("format") or str(item.get("type") or "")
+            where = item.get("outlet") or item.get("venue") or ""
+            kicker = " · ".join(x for x in [kind, where, str(item["date"].year)] if x)
+            img = shares.make(OUT / "assets" / "og", slugify(url) or "item", ctx.get("title") or item["title"], kicker)
+            return {"og_image": img, "og_type": "article", "jsonld": work_jsonld(item, site, url)}
+        img = shares.make(OUT / "assets" / "og", slugify(url) or "page", ctx.get("title") or site["title"], "",
+                          ctx.get("description") or "", portrait=True)
+        return {"og_image": img}
+
     def render(template: str, url: str, **ctx) -> None:
         dest = OUT / url.strip("/") / "index.html" if url not in ("/404.html",) else OUT / "404.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
+        if template != "redirect.html":
+            ctx = {**page_meta(url, ctx), **ctx}
         dest.write_text(with_base(env.get_template(template).render(page_url=url, **ctx)), encoding="utf-8")
         pages.append(url)
 
     pages: list[str] = []
     game_paper = next((p for p in articles if "mass timber processing facilities in Michigan" in p["title"]), None)
     render("home.html", "/", outlets=outlets, themes=site.get("themes", []), articles=articles, game_paper=game_paper,
-           map_points=json.dumps(map_points), map_route=json.dumps(route, ensure_ascii=False), strip=strip, counts=dict(papers=len(articles), opeds=len(opeds),
+           map_points=json.dumps(map_points), map_route=json.dumps(route, ensure_ascii=False), strip=strip, latest=news[:3], counts=dict(papers=len(articles), opeds=len(opeds),
            talks=len(talks), countries=3), latest_writing=writing[:4])
-    render("research.html", "/publications/", title="Research", pubs=pubs, themes=site.get("themes", []), articles=articles)
-    render("writing.html", "/writing/", title="Writing", writing=writing, outlets=outlets)
+    render("research.html", "/publications/", title="Research", pubs=pubs, total_citations=total_citations,
+           description="Where wood can be processed, who competes for it, how mill closures and forest rules change harvests and prices, and what insect outbreaks put at risk.", themes=site.get("themes", []), articles=articles)
+    render("writing.html", "/writing/", title="Writing", writing=writing,
+           description="Peer-reviewed research, theses, op-eds in newspapers across the US, Canada and Nepal, and essays on Nepal's economy and climate.", outlets=outlets)
     render("redirect.html", "/year-archive/", target="/writing/")
-    render("talks.html", "/talks/", title="Talks", talk_years=talk_years, talks=talks, map_points=json.dumps(map_points))
-    render("teaching.html", "/teaching/", title="Teaching", teaching=teaching)
-    render("gallery.html", "/photographs/", title="Gallery", gallery=gallery, photo_count=photo_count)
-    render("cv.html", "/cv/", title="CV", sections=load_cv(), pubs=pubs, talks=talks, teaching=teaching)
+    render("talks.html", "/talks/", title="Talks", talk_years=talk_years,
+           description=f"{len(talks)} talks and posters at ISFRE, the Society of American Foresters, IUFRO and other meetings.", talks=talks, map_points=json.dumps(map_points))
+    render("teaching.html", "/teaching/", title="Teaching", teaching=teaching,
+           description="Teaching assistant for graduate and undergraduate courses in forest economics and operations.")
+    render("gallery.html", "/photographs/", title="Gallery", gallery=gallery, photo_count=photo_count,
+           description=f"{photo_count} photos from fieldwork in Nepal, conferences, campus life and field dialogues.")
+    render("cv.html", "/cv/", title="CV", sections=load_cv(),
+           description="Education, research positions, publications, talks, teaching and awards. Forest economist trained in Nepal and the United States.", pubs=pubs, talks=talks, teaching=teaching)
     for p in pubs:
         render("item.html", p["url"], title=p["title"], item=p, section=("Writing", "/writing/") if p["kind"] == "oped" else ("Research", "/publications/"))
     for t in talks:
@@ -392,6 +570,11 @@ def main() -> None:
     if site.get("visitors_api"):
         render("visitors.html", "/visitors/", title="Visitors around the world",
                description="Where visitors to this site come from: countries, cities and a live globe.")
+    render("news.html", "/news/", title="News and media", news=news, outlets=outlets, opeds=opeds,
+           description="Papers, op-eds, essays, talks and other news, newest first, and the newspapers my op-eds have run in.")
+    if awards:
+        render("awards.html", "/awards/", title="Awards", awards=awards,
+               description="Fellowships, research grants and prizes, from the Institute of Forestry in Nepal to Michigan State and Oregon State.")
     if site.get("bluesky"):
         render("bluesky.html", "/bluesky/", title="Bluesky",
                description="Short notes on forests, markets and Nepal, live from Bluesky.")
@@ -401,7 +584,7 @@ def main() -> None:
     render("404.html", "/404.html", title="Page not found")
 
     # static files
-    shutil.copytree(THEME / "static", OUT / "assets")
+    shutil.copytree(THEME / "static", OUT / "assets", dirs_exist_ok=True)
     if (ROOT / "files").exists():
         shutil.copytree(ROOT / "files", OUT / "files")
     for extra in ROOT.glob("google*.html"):
@@ -422,7 +605,8 @@ def main() -> None:
                ("Gallery", "/photographs/"), ("CV", "/cv/"), ("Where would you build the mill? (game)", "/#mill-game")]
               + ([("Visitors around the world", "/visitors/")] if site.get("visitors_api") else [])
               + ([("People: mentors and collaborators", "/people/")] if people else [])
-              + ([("Bluesky posts", "/bluesky/")] if site.get("bluesky") else [])]
+              + ([("Bluesky posts", "/bluesky/")] if site.get("bluesky") else [])
+              + [("News and media", "/news/")] + ([("Awards, grants and fellowships", "/awards/")] if awards else [])]
     if people:
         index += [{"title": p["name"], "url": "/people/", "kind": "Person", "year": "",
                    "text": " ".join([p["name"], p.get("title", ""), p.get("text", "")]).lower()} for p in people["all"]]
