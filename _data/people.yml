@@ -24,22 +24,26 @@ chapters:
     text: Where I learned to follow wood through a state economy, from where mills buy their logs to where a mass timber plant could stand.
     people:
       - name: Raju Pokharel
+        photo: /images/people/raju-pokharel.jpg
         title: Assistant Professor, Forest Resource Economics · Director, FERM Lab
         tag: MSc advisor
         text: Studies forest product supply chains, markets and forest carbon. He guided my Michigan State thesis on mass timber and wood markets, and co-authored both papers that grew out of it.
         url: https://www.canr.msu.edu/people/raju-pokharel
         link: Faculty profile
       - name: Jagdish Poudel
+        photo: /images/people/jagdish-poudel.jpg
         title: Forest Economist, Michigan DNR · Adjunct Assistant Professor, MSU
         text: Measures what forest industries and forest recreation add to Michigan's economy. Co-author on the Michigan mass timber and market-coverage studies.
         url: https://www.linkedin.com/in/jagdish-poudel-297790244/
         link: LinkedIn
       - name: Shivan GC
+        photo: /images/people/shivan-gc.jpg
         title: Assistant Professor, Forest Economics and Environmental Policy
         text: Studies the economics of logging businesses and the decisions behind timber supply in the Lake States. Co-author on both Michigan papers.
         url: https://www.canr.msu.edu/people/shivan_gc
         link: Faculty profile
       - name: Emily Silver
+        photo: /images/people/emily-silver.jpg
         title: Associate Professor, Human Dimensions of Forestry · Associate Chair and Director of Graduate Studies
         text: A social scientist who studies how people shape forest outcomes, and leads Michigan's Wood Energy Team. Co-author on both Michigan papers.
         url: https://www.canr.msu.edu/people/emily_huff
@@ -54,12 +58,14 @@ chapters:
     text: Where I asked whether the small trees cut to lower wildfire risk in eastern Oregon could feed mass timber plants, and what that would mean for rural jobs.
     people:
       - name: Woodam Chung
+        photo: /images/people/woodam-chung.jpg
         title: Stewart Professor of Forest Operations · Vice-President for Divisions, IUFRO
         tag: Lab director
         text: Leads the SSMART Forestry Lab, where I worked as a graduate research assistant and where my Oregon State thesis on turning restoration thinnings into mass timber took shape. Co-author on the eastern Oregon mass timber study.
         url: https://directory.forestry.oregonstate.edu/node/7789
         link: Faculty profile
       - name: Andres Susaeta
+        photo: /images/people/andres-susaeta.jpg
         title: Assistant Professor, Natural Resource Economics
         text: A forest economist working on forest management under risk and uncertainty, optimization models and forest policy in the Pacific Northwest. Co-author on the eastern Oregon mass timber study.
         url: https://directory.forestry.oregonstate.edu/node/8104
@@ -86,6 +92,7 @@ chapters:
 
 collaborators:
   - name: Elliot Shannon
+    photo: /images/people/elliot-shannon.jpg
     title: Senior Operational Analyst, Portland General Electric · PhD, Forestry and Statistics, MSU
     text: Builds Bayesian models of forests across space and time. Co-author on both Michigan papers.
     url: https://elliotshannon.github.io/

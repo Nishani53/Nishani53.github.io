@@ -18,3 +18,14 @@ extra:
   - {name: "Nepal Himalaya", latlng: [28.800, 83.600], kind: Fieldwork, text: "Snow leopard conflict mitigation project"}
   - {name: "Pacific Northwest", latlng: [45.330, -121.700], kind: Fieldwork, text: "The Forests Dialogue field visit, 2025"}
   - {name: "Orono, Maine", latlng: [44.901, -68.672], kind: Study, text: "University of Maine: current work on spruce budworm and wood supply"}
+
+# The journey drawn as moving arcs on the home-page map, in order. "place" must match a name above
+# (a talk location or an "extra" place); "label" is the short tag shown when the moving light arrives.
+route:
+  - {place: "Pokhara, Nepal", label: "2015 · Pokhara"}
+  - {place: "Nepal Himalaya", label: "2017 · Nepal Himalaya"}
+  - {place: "Bardia National Park, Nepal", label: "2019 · Bardia"}
+  - {place: "East Lansing, Michigan", label: "2021 · Michigan State"}
+  - {place: "Corvallis, Oregon", label: "2023 · Oregon State"}
+  - {place: "Stockholm, Sweden", label: "2024 · IUFRO Stockholm"}
+  - {place: "Orono, Maine", label: "Now · University of Maine"}

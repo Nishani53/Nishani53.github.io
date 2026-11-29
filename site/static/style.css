@@ -587,3 +587,23 @@ body.lb-open, body.pal-open { overflow: hidden; }
   .bsky-card { grid-template-columns: 1fr; }
   .bsky-card img { max-height: 180px; }
 }
+
+/* ---------- moving map: journey route and pulsing pins (atlas.js) ---------- */
+#atlas .route, #atlas .route-fx { pointer-events: none; }
+#atlas .route-leg { fill: none; stroke: var(--forest); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 1 6; opacity: .75; }
+#atlas .route-tail { fill: none; stroke: var(--sap); stroke-width: 3.2; stroke-linecap: round; opacity: .9; }
+#atlas .traveler-glow { fill: var(--sap); opacity: .3; }
+#atlas .traveler { fill: #fff; stroke: var(--sap); stroke-width: 2.5; }
+#atlas .ping { fill: none; stroke: var(--sap); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; animation: atlas-ping 1.6s ease-out forwards; }
+#atlas .stop-tag { animation: atlas-tag 2.6s ease forwards; }
+#atlas .stop-tag rect { fill: var(--card); stroke: var(--sap); stroke-width: 1.5; }
+#atlas .stop-tag text { font: 600 12.5px var(--display); fill: var(--ink); }
+.atlas-legend .route-key { width: 22px; height: 0; border-radius: 0; border-top: 3px dotted var(--forest); background: none; vertical-align: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  #atlas .route-leg { animation: atlas-flow 1.1s linear infinite; }
+  #atlas .pin circle.halo { transform-box: fill-box; transform-origin: center; animation: atlas-pulse 3s ease-out infinite; animation-delay: var(--d, 0s); }
+}
+@keyframes atlas-flow { to { stroke-dashoffset: -7; } }
+@keyframes atlas-pulse { 0% { transform: scale(.55); opacity: .5; } 75% { opacity: 0; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes atlas-ping { from { transform: scale(.6); opacity: 1; } to { transform: scale(3.2); opacity: 0; } }
+@keyframes atlas-tag { 0% { opacity: 0; transform: translateY(6px); } 12%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }

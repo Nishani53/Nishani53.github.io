@@ -310,6 +310,15 @@ def main() -> None:
             pt = points.setdefault(loc, {"name": loc, "latlng": places[loc], "kind": "Talk", "items": []})
             pt["items"].append({"title": re.sub(r"^(Oral|Poster) Presentation:\s*", "", t["title"]),
                                 "url": t["url"], "year": t["date"].year, "venue": t["venue"]})
+    route = []
+    for stop in places.get("route", []):
+        name = stop.get("place")
+        latlng = places.get(name) if isinstance(places.get(name), list) else next(
+            (e["latlng"] for e in places.get("extra", []) if e.get("name") == name), None)
+        if latlng:
+            route.append({"name": name, "latlng": latlng, "label": stop.get("label", name)})
+        else:
+            print(f"  ! places.yml route: no coordinates for {name}")
     for extra in places.get("extra", []):
         points[extra["name"]] = {**extra, "items": []}
     for t in teaching:
@@ -363,7 +372,7 @@ def main() -> None:
     pages: list[str] = []
     game_paper = next((p for p in articles if "mass timber processing facilities in Michigan" in p["title"]), None)
     render("home.html", "/", outlets=outlets, themes=site.get("themes", []), articles=articles, game_paper=game_paper,
-           map_points=json.dumps(map_points), strip=strip, counts=dict(papers=len(articles), opeds=len(opeds),
+           map_points=json.dumps(map_points), map_route=json.dumps(route, ensure_ascii=False), strip=strip, counts=dict(papers=len(articles), opeds=len(opeds),
            talks=len(talks), countries=3), latest_writing=writing[:4])
     render("research.html", "/publications/", title="Research", pubs=pubs, themes=site.get("themes", []), articles=articles)
     render("writing.html", "/writing/", title="Writing", writing=writing, outlets=outlets)

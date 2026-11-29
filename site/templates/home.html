@@ -22,7 +22,7 @@
 <section class="band">
   <div class="wrap intro">
     <figure class="portrait">
-      <img src="{{ site.portrait|enc }}" alt="Naresh Khanal in a forest" width="520" height="650">
+      <img src="{{ site.portrait|enc }}" alt="Naresh Khanal" width="520" height="650">
       <figcaption class="tag">Forester, Nepal-trained</figcaption>
       <span class="tag tag2" aria-hidden="true">Economist, US-tested</span>
     </figure>
@@ -161,7 +161,7 @@
 </section>
 {% endblock %}
 {% block scripts %}
-<script>window.MAP_POINTS = {{ map_points|safe }};</script>
+<script>window.MAP_POINTS = {{ map_points|safe }}; window.MAP_ROUTE = {{ map_route|safe }};</script>
 <script src="/assets/vendor/d3-array.min.js" defer></script>
 <script src="/assets/vendor/d3-geo.min.js" defer></script>
 <script src="/assets/vendor/topojson-client.min.js" defer></script>
