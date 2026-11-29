@@ -55,6 +55,7 @@
       </li>
       {% endfor %}
     </ol>
+    {% include "people_strip.html" %}
   </div>
 </section>
 
@@ -149,7 +150,9 @@
   </div>
 </section>
 
-<section class="band tint contact">
+{% include "visitors_home.html" %}
+
+<section class="band tint contact" id="contact">
   <div class="wrap">
     <h2>Let's talk forests.</h2>
     <p>I'm glad to hear from researchers, journalists, land managers and students about forest economics, mass timber or wildfire policy.</p>
@@ -165,4 +168,5 @@
 <script src="/assets/atlas.js?v={{ asset_version }}" defer></script>
 <script src="/assets/hero.js?v={{ asset_version }}" defer></script>
 <script src="/assets/game.js?v={{ asset_version }}" defer></script>
+{% if site.visitors_api %}<script src="/assets/globe.js?v={{ asset_version }}" defer></script>{% endif %}
 {% endblock %}

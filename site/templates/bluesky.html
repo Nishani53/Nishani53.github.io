@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head wrap">
+  <h1>Bluesky</h1>
+  <p class="lede">Short notes on forests, markets and Nepal, as I post them on Bluesky. This page updates by itself.</p>
+</section>
+<section class="wrap bsky" id="bsky" data-handle="{{ site.bluesky }}">
+  <aside class="bsky-profile">
+    <img id="bsky-avatar" class="bsky-big-av" alt="" hidden>
+    <p class="bsky-name" id="bsky-name">{{ site.name }}</p>
+    <p class="bsky-handle">@{{ site.bluesky }}</p>
+    <p class="bsky-bio" id="bsky-bio"></p>
+    <p class="bsky-stats" id="bsky-stats"></p>
+    <a class="btn" href="https://bsky.app/profile/{{ site.bluesky }}" target="_blank" rel="noopener">
+      <svg class="bsky-logo" viewBox="0 0 600 530" aria-hidden="true"><path d="M136 44c69 52 143 157 170 213 27-56 101-161 170-213 50-37 130-66 130 26 0 18-10 154-16 176-21 76-99 95-168 83 120 21 151 89 85 156-125 128-180-32-194-73-3-8-4-11-4-8 0-3-1 0-4 8-14 41-69 201-194 73-66-67-35-135 85-156-69 12-147-7-168-83-6-22-16-158-16-176 0-92 80-63 130-26z"/></svg>
+      Follow on Bluesky
+    </a>
+  </aside>
+  <div class="bsky-feed">
+    <div id="bsky-posts" class="bsky-posts" aria-live="polite"></div>
+    <div id="bsky-status" class="bsky-status">Loading posts…</div>
+    <button class="btn ghost" type="button" id="bsky-more" hidden>Show older posts</button>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/bluesky.js?v={{ asset_version }}" defer></script>
+{% endblock %}

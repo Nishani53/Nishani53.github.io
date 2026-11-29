@@ -13,13 +13,36 @@ links:
   - {label: ResearchGate, url: "https://www.researchgate.net/profile/Naresh-Khanal"}
   - {label: LinkedIn, url: "https://www.linkedin.com/in/nishani53"}
   - {label: GitHub, url: "https://github.com/Nishani53"}
+  - {label: Bluesky, url: "https://bsky.app/profile/nishani53.github.io"}
+# Visitor counter (globe on the home page + /visitors/ page).
+# Paste the address of your Cloudflare Worker here, e.g. https://visitors.yourname.workers.dev
+# Leave it empty ("") to switch the counter, the globe and the visitors page off.
+visitors_api: ""
+# Bluesky handle for the "Bluesky" page (/bluesky/). Leave it empty ("") to hide that page.
+bluesky: nishani53.github.io
+# Main menu. Items with "children" open a dropdown; "note" is the small line under each choice.
+# "needs: visitors_api" or "needs: bluesky" hides a choice while that setting above is empty.
 nav:
-  - {label: Research, url: /publications/}
-  - {label: Writing, url: /writing/}
-  - {label: Talks, url: /talks/}
-  - {label: Teaching, url: /teaching/}
-  - {label: Gallery, url: /photographs/}
-  - {label: CV, url: /cv/}
+  - label: About
+    children:
+      - {label: "CV", url: "/cv/", note: "Education, positions and awards"}
+      - {label: "People", url: "/people/", note: "Mentors and collaborators"}
+      - {label: "Gallery", url: "/photographs/", note: "Photos from the field"}
+      - {label: "Visitors", url: "/visitors/", note: "Readers around the world", needs: visitors_api}
+  - label: Research
+    children:
+      - {label: "Research themes", url: "/publications/", note: "What I work on and why"}
+      - {label: "Publications", url: "/writing/?show=article", note: "Peer-reviewed papers"}
+      - {label: "Theses", url: "/writing/?show=thesis", note: "Michigan State and Oregon State"}
+      - {label: "Talks", url: "/talks/", note: "Conferences, posters and a map"}
+  - label: Writing
+    children:
+      - {label: "Op-eds", url: "/writing/?show=oped", note: "Newspapers in the US, Canada and Nepal"}
+      - {label: "Essays", url: "/writing/?show=essay", note: "Longer pieces on Nepal and climate"}
+      - {label: "Everything", url: "/writing/", note: "All papers, op-eds and essays"}
+      - {label: "Bluesky", url: "/bluesky/", note: "Short notes, live from Bluesky", needs: bluesky}
+  - {label: "Teaching", url: "/teaching/"}
+  - {label: "Contact", url: "/#contact"}
 
 # Research themes shown on the home page. "papers" match words in publication titles.
 # "in_progress" lists unpublished work: keep it to a working title and a stage, no results.

@@ -1,0 +1,27 @@
+{# one person card; expects p (person) and accent #}
+{% set photo %}<div class="pphoto" data-accent="{{ accent }}">{% if p.photo %}<img src="{{ p.photo|enc }}" alt="{{ p.name }}" loading="lazy">{% else %}<span aria-hidden="true">{{ p.initials }}</span>{% endif %}</div>{% endset %}
+{% set link %}{% if p.url %}<a class="plink" href="{{ p.url }}" target="_blank" rel="noopener">{{ p.link or "Website" }} <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>{% endif %}{% endset %}
+{% if p.tag %}
+<article class="pcard lead">
+  {{ photo }}
+  <div class="pbody">
+    <span class="ptag">{{ p.tag }}</span>
+    <h3>{{ p.name }}</h3>
+    <p class="ptitle">{{ p.title }}</p>
+    {% if p.text %}<p class="ptext">{{ p.text }}</p>{% endif %}
+    {{ link }}
+  </div>
+</article>
+{% else %}
+<article class="pcard">
+  <div class="phead">
+    {{ photo }}
+    <div>
+      <h3>{{ p.name }}</h3>
+      <p class="ptitle">{{ p.title }}</p>
+    </div>
+  </div>
+  {% if p.text %}<p class="ptext">{{ p.text }}</p>{% endif %}
+  {{ link }}
+</article>
+{% endif %}

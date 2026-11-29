@@ -9,6 +9,27 @@
     document.body.classList.toggle("menu-open", open);
   });
 
+  // dropdown menus (About, Research, Writing): click or tap to open, Esc or a click elsewhere to close
+  const groups = [...document.querySelectorAll(".nav-group")];
+  const closeAll = (except) => groups.forEach((g) => {
+    if (g === except) return;
+    g.classList.remove("open");
+    g.querySelector(".nav-top").setAttribute("aria-expanded", "false");
+  });
+  groups.forEach((g) => g.querySelector(".nav-top").addEventListener("click", () => {
+    const open = !g.classList.contains("open");
+    closeAll(g);
+    g.classList.toggle("open", open);
+    g.querySelector(".nav-top").setAttribute("aria-expanded", String(open));
+  }));
+  document.addEventListener("click", (e) => { if (!e.target.closest(".nav-group")) closeAll(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const openGroup = groups.find((g) => g.classList.contains("open"));
+    closeAll();
+    if (openGroup) openGroup.querySelector(".nav-top").focus();
+  });
+
   // light / dark mode
   const themeBtn = document.querySelector(".theme-btn");
   if (themeBtn) themeBtn.addEventListener("click", () => {
@@ -80,7 +101,12 @@
     document.querySelectorAll(".filter").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     const k = b.dataset.filter;
     list.querySelectorAll("[data-kind]").forEach((li) => { li.hidden = Boolean(k) && li.dataset.kind !== k; });
+    try { history.replaceState(null, "", k ? "?show=" + k : location.pathname); } catch (e) { /* ignore */ }
   }));
+  // links like /writing/?show=oped open with that filter already chosen
+  const showKind = new URLSearchParams(location.search).get("show");
+  const preset = showKind && document.querySelector(`.filter[data-filter="${CSS.escape(showKind)}"]`);
+  if (preset) preset.click();
 
   // photo viewer: gallery links, the home photo strip, and photos inside pages
   const box = document.getElementById("lightbox");

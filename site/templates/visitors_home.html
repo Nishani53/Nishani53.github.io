@@ -1,0 +1,16 @@
+{% if site.visitors_api %}
+<section class="band night" id="visitors-home" aria-labelledby="visitors-h">
+  <div class="wrap vhome">
+    <div class="vhome-text">
+      <h2 id="visitors-h">Visitors around the world</h2>
+      <p class="vhome-count"><strong id="v-total">–</strong> visits <span aria-hidden="true">·</span> <strong id="v-today">–</strong> today</p>
+      <p class="vhome-extra" id="v-extra">&nbsp;</p>
+      <p>Every gold light is a place someone opened this site from. Drag the globe to spin it.</p>
+      <a class="btn gold" href="/visitors/">View the visitor map <span aria-hidden="true">»</span></a>
+    </div>
+    <div class="vglobe-box">
+      <canvas id="visit-globe" class="vglobe" role="img" aria-label="Spinning globe with gold dots where visitors come from"></canvas>
+    </div>
+  </div>
+</section>
+{% endif %}

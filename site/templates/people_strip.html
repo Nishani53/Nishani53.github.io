@@ -1,0 +1,8 @@
+{% if people and people.all %}
+<a class="pstrip" href="/people/">
+  <span class="pstrip-faces" aria-hidden="true">
+    {% for p in people.all[:9] %}<span class="pface" data-accent="{{ p.accent }}">{% if p.photo %}<img src="{{ p.photo|enc }}" alt="" loading="lazy">{% else %}{{ p.initials }}{% endif %}</span>{% endfor %}
+  </span>
+  <span class="pstrip-text"><strong>The teams I've learned in</strong> Mentors at Michigan State, Oregon State and the University of Maine, and the colleagues I work with <span aria-hidden="true">→</span></span>
+</a>
+{% endif %}

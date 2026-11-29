@@ -21,5 +21,12 @@ and the "road so far" timeline.
 `site/templates/` (page layouts), `site/static/style.css` (colors, fonts, spacing),
 `site/static/hero.js` (the animated forest-to-mill map).
 
+## Visitor globe and visitors page
+The spinning globe on the home page and the page at `/visitors/` get their numbers from a small
+counter on Cloudflare (see `visitors-counter/README.md`). Its address is `visitors_api` in
+`_data/site.yml`; set it to `""` to switch the globe, the page and the counting off.
+Numbers refresh about every 10 minutes. To stop counting your own visits, tick
+"Don't count my own visits from this browser" at the bottom of `/visitors/` (once per browser).
+
 ## Going back to the old design
 Settings → Pages → Source: "Deploy from a branch". The old Jekyll files are still in the repository.

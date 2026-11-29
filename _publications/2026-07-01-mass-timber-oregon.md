@@ -8,7 +8,7 @@ excerpt: 'This study evaluates the regional economic impacts and feasibility of 
 date: 2026-07-23
 venue: 'Trees, Forests and People'
 paperurl: 'https://doi.org/10.1016/j.tfp.2026.101417'
-citation: 'Khanal, N., et al. (2026). "Economic impacts of mass timber production using small-diameter wood from fuel reduction and restoration treatments in eastern Oregon." <i>Trees, Forests and People</i>, 101417.'
+citation: 'Khanal, N., Chung, W., Hogland, J., Chen, Y., & Susaeta, A. (2026). "Economic impacts of mass timber production using small-diameter wood from fuel reduction and restoration treatments in eastern Oregon." <i>Trees, Forests and People</i>, 101417.'
 ---
 
 ## Abstract

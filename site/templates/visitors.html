@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head wrap">
+  <h1>Visitors around the world</h1>
+  <p class="lede">Where people read this site from. <span id="v-since"></span></p>
+</section>
+<section class="vpage" id="visitors-page">
+  <div class="wrap">
+
+    <ul class="vcards" aria-label="Visit totals">
+      <li><span>Today</span><strong id="c-today">–</strong></li>
+      <li><span>Last 7 days</span><strong id="c-7">–</strong></li>
+      <li><span>Last 30 days</span><strong id="c-30">–</strong></li>
+      <li><span>All visits</span><strong id="c-all">–</strong></li>
+    </ul>
+    <p class="vnote">A visit counts a browser once within 30 minutes, not every page it opens. Locations are approximate, worked out from the visitor's network, and no IP addresses are stored. Search engines, bots and cloud data centers are left out. Dates use UTC, so they may differ from your local calendar date.</p>
+
+    <form class="vfilter" onsubmit="return false" aria-label="Choose dates">
+      <label>Start date <input type="date" id="v-start"></label>
+      <label>End date <input type="date" id="v-end"></label>
+      <button class="btn" type="button" id="v-apply">Apply dates</button>
+      <button class="btn ghost" type="button" id="v-todaybtn">Today</button>
+      <button class="btn ghost" type="button" id="v-allbtn">All dates</button>
+    </form>
+    <p class="vstatus" id="v-status" aria-live="polite">Loading…</p>
+
+    <div class="night vglobe-card">
+      <canvas id="visit-globe" class="vglobe big" role="img" aria-label="Globe with gold dots where visitors come from. Drag to turn it."></canvas>
+      <div class="vglobe-tip" id="vglobe-tip" hidden></div>
+      <p class="vglobe-hint">Drag to turn the globe. Point at a light to see the place.</p>
+    </div>
+
+    <div class="vtables">
+      <div class="vtable">
+        <h2>Countries</h2>
+        <table><thead><tr><th>Country</th><th class="num">Visits</th></tr></thead><tbody id="t-countries"></tbody></table>
+        <button class="btn ghost small" type="button" id="m-countries" hidden>Show more</button>
+      </div>
+      <div class="vtable">
+        <h2>Cities and regions</h2>
+        <table><thead><tr><th>Country</th><th>State/Region</th><th>City (approximate)</th><th class="num">Visits</th><th>Latest (UTC)</th></tr></thead><tbody id="t-cities"></tbody></table>
+        <button class="btn ghost small" type="button" id="m-cities" hidden>Show more</button>
+      </div>
+      <div class="vtable full">
+        <h2>Recent visits</h2>
+        <p class="vnote">Newest first, up to the latest 2,000 visits in the chosen period. Each row is one visit, not one page view.</p>
+        <table><thead><tr><th>Date (UTC)</th><th>Country</th><th>State/Region</th><th>City (approximate)</th></tr></thead><tbody id="t-recent"></tbody></table>
+        <button class="btn ghost small" type="button" id="m-recent" hidden>Show more</button>
+      </div>
+    </div>
+
+    <label class="vignore"><input type="checkbox" id="v-ignore"> Don't count my own visits from this browser</label>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/vendor/d3-array.min.js" defer></script>
+<script src="/assets/vendor/d3-geo.min.js" defer></script>
+<script src="/assets/vendor/topojson-client.min.js" defer></script>
+<script src="/assets/globe.js?v={{ asset_version }}" defer></script>
+{% endblock %}

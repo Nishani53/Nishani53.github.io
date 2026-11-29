@@ -26,7 +26,19 @@
       </a>
       <nav id="nav-links" aria-label="Main">
         {% for item in site.nav %}
-        <a href="{{ item.url }}"{% if page_url.startswith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% if item.children %}
+        {% set here = item.children|selectattr("path", "in", [page_url])|list %}
+        <div class="nav-group">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="menu-{{ loop.index }}"{% if here %} data-current{% endif %}>{{ item.label }}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></button>
+          <div class="dropdown" id="menu-{{ loop.index }}">
+            {% for c in item.children %}
+            <a href="{{ c.url }}"{% if c.path == page_url and "?" not in c.url %} aria-current="page"{% endif %}><strong>{{ c.label }}</strong>{% if c.note %}<span>{{ c.note }}</span>{% endif %}</a>
+            {% endfor %}
+          </div>
+        </div>
+        {% else %}
+        <a href="{{ item.url }}"{% if item.url != "/#contact" and page_url.startswith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% endif %}
         {% endfor %}
       </nav>
       <div class="tools">
@@ -61,7 +73,7 @@
         {% for l in site.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
       </div>
     </div>
-    <div class="wrap foot-small">© {{ year }} {{ site.name }}</div>
+    <div class="wrap foot-small">© {{ year }} {{ site.name }}{% if site.visitors_api %} <span aria-hidden="true">·</span> <a href="/visitors/">Visitors around the world</a>{% endif %}</div>
   </footer>
 
   <div class="palette" id="palette" hidden role="dialog" aria-modal="true" aria-label="Search the site">
@@ -79,6 +91,17 @@
     <p class="lb-count" aria-live="polite"></p>
   </div>
   <script>window.SITE_BASE = "{{ base }}";</script>
+  {% if site.visitors_api %}
+  <script>
+    // Visitor counter: one tiny request per page. No cookies; see /visitors/ for what is counted.
+    window.VISITORS_API = {{ site.visitors_api|tojson }};
+    (function () {
+      try { if (localStorage.getItem("visitors-ignore") === "1") return; } catch (e) {}
+      var u = window.VISITORS_API.replace(/\/$/, "") + "/hit";
+      try { if (!(navigator.sendBeacon && navigator.sendBeacon(u, ""))) fetch(u, { method: "POST", body: "", keepalive: true, mode: "no-cors" }); } catch (e) {}
+    })();
+  </script>
+  {% endif %}
   <script src="/assets/site.js?v={{ asset_version }}" defer></script>
   <script src="/assets/forest.js?v={{ asset_version }}" defer></script>
   {% block scripts %}{% endblock %}

@@ -214,6 +214,36 @@ def optimize_images() -> dict[str, str]:
     return thumbs
 
 
+def load_people() -> dict | None:
+    """Mentors and collaborators from _data/people.yml (the People page)."""
+    path = ROOT / "_data" / "people.yml"
+    if not path.exists():
+        return None
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data.setdefault("chapters", [])
+    data["collaborators"] = data.get("collaborators") or []
+    accents = ["forest", "sap", "sky"]
+    everyone = []
+    for i, chapter in enumerate(data["chapters"]):
+        chapter["people"] = chapter.get("people") or []
+        for p in chapter["people"]:
+            p["accent"] = accents[i % 3]
+            everyone.append(p)
+    for p in data["collaborators"]:
+        p["accent"] = "sap"
+        everyone.append(p)
+    for p in everyone:
+        words = [w for w in re.split(r"[\s\-]+", str(p.get("name", ""))) if w]
+        p["initials"] = (words[0][0] + (words[-1][0] if len(words) > 1 else "")).upper() if words else "?"
+        photo = p.get("photo")
+        if photo and not (ROOT / str(photo).lstrip("/")).exists():
+            print(f"  ! people.yml: photo not found for {p.get('name')}: {photo}")
+            p["photo"] = None
+    data["all"] = everyone
+    data["mentor_count"] = sum(len(c["people"]) for c in data["chapters"])
+    return data if everyone else None
+
+
 # ---------------------------------------------------------------------------
 # Build
 # ---------------------------------------------------------------------------
@@ -234,6 +264,12 @@ def main() -> None:
     site = yaml.safe_load((ROOT / "_data" / "site.yml").read_text(encoding="utf-8"))
     gallery = yaml.safe_load((ROOT / "_data" / "gallery.yml").read_text(encoding="utf-8"))
     places = yaml.safe_load((ROOT / "_data" / "places.yml").read_text(encoding="utf-8"))
+    people = load_people()
+    for item in site.get("nav", []):
+        if item.get("children"):
+            item["children"] = [c for c in item["children"] if not c.get("needs") or site.get(c["needs"])]
+            for c in item["children"]:
+                c["path"] = c["url"].split("?")[0].split("#")[0]
 
     print("Optimizing images…")
     thumbs = optimize_images()
@@ -315,7 +351,7 @@ def main() -> None:
     env.filters["enc"] = encode_path
     env.filters["month"] = lambda d: d.strftime("%B %Y")
     env.filters["nice"] = lambda d: d.strftime("%b %-d, %Y")
-    env.globals.update(site=site, year=date.today().year, thumbs=thumbs, base=BASE,
+    env.globals.update(site=site, year=date.today().year, thumbs=thumbs, base=BASE, people=people,
                        asset_version=hashlib.sha1(b"".join(p.read_bytes() for p in sorted((THEME / "static").glob("*.*")) if p.is_file())).hexdigest()[:8])
 
     def render(template: str, url: str, **ctx) -> None:
@@ -344,6 +380,15 @@ def main() -> None:
         render("item.html", t["url"], title=t["title"], item=t, section=("Teaching", "/teaching/"))
     for p in posts:
         render("item.html", p["url"], title=p["title"], item=p, section=("Writing", "/writing/"), essay=True)
+    if site.get("visitors_api"):
+        render("visitors.html", "/visitors/", title="Visitors around the world",
+               description="Where visitors to this site come from: countries, cities and a live globe.")
+    if site.get("bluesky"):
+        render("bluesky.html", "/bluesky/", title="Bluesky",
+               description="Short notes on forests, markets and Nepal, live from Bluesky.")
+    if people:
+        render("people.html", "/people/", title="People",
+               description="Mentors and collaborators: the labs and teams I have worked in at Michigan State, Oregon State and the University of Maine.")
     render("404.html", "/404.html", title="Page not found")
 
     # static files
@@ -365,7 +410,13 @@ def main() -> None:
                "text": " ".join([t["title"], t["venue"]]).lower()} for t in teaching]
     index += [{"title": label, "url": url, "kind": "Page", "year": "", "text": label.lower()} for label, url in
               [("Research", "/publications/"), ("Writing", "/writing/"), ("Talks", "/talks/"), ("Teaching", "/teaching/"),
-               ("Gallery", "/photographs/"), ("CV", "/cv/"), ("Where would you build the mill? (game)", "/#mill-game")]]
+               ("Gallery", "/photographs/"), ("CV", "/cv/"), ("Where would you build the mill? (game)", "/#mill-game")]
+              + ([("Visitors around the world", "/visitors/")] if site.get("visitors_api") else [])
+              + ([("People: mentors and collaborators", "/people/")] if people else [])
+              + ([("Bluesky posts", "/bluesky/")] if site.get("bluesky") else [])]
+    if people:
+        index += [{"title": p["name"], "url": "/people/", "kind": "Person", "year": "",
+                   "text": " ".join([p["name"], p.get("title", ""), p.get("text", "")]).lower()} for p in people["all"]]
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['url']}{BASE}/sitemap.xml\n")
     urls = "".join(f"<url><loc>{site['url']}{BASE}{encode_path(u)}</loc></url>" for u in pages if u != "/404.html")

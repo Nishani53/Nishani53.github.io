@@ -1,0 +1,97 @@
+# Mentors and collaborators, shown on the "People" page (/people/) and as small
+# portraits on the home page. People appear in the order written here.
+#
+# How to add a photo:
+#   1. Put the photo in images/people/  (a square-ish head-and-shoulders photo works best)
+#   2. Add a line under that person:   photo: /images/people/raju-pokharel.jpg
+#   Without a photo the page shows the person's initials instead.
+#
+# Fields: name, title (their job), tag (short label, optional), text (one or two sentences),
+#         url (their website), link (what the button says), photo (optional)
+
+intro: >-
+  Most of what I know about forest economics I learned inside other people's labs.
+  These are the faculty who welcomed me onto their teams at three universities,
+  and the colleagues I keep working with.
+
+chapters:
+  - place: Michigan State University
+    short: MSU
+    years: "2021 – 2023"
+    unit: Department of Forestry
+    lab: Forest Economics and Resource Management (FERM) Lab
+    role: MSc in Forestry · Graduate Research Assistant
+    text: Where I learned to follow wood through a state economy, from where mills buy their logs to where a mass timber plant could stand.
+    people:
+      - name: Raju Pokharel
+        title: Assistant Professor, Forest Resource Economics · Director, FERM Lab
+        tag: MSc advisor
+        text: Studies forest product supply chains, markets and forest carbon. He guided my Michigan State thesis on mass timber and wood markets, and co-authored both papers that grew out of it.
+        url: https://www.canr.msu.edu/people/raju-pokharel
+        link: Faculty profile
+      - name: Jagdish Poudel
+        title: Forest Economist, Michigan DNR · Adjunct Assistant Professor, MSU
+        text: Measures what forest industries and forest recreation add to Michigan's economy. Co-author on the Michigan mass timber and market-coverage studies.
+        url: https://www.linkedin.com/in/jagdish-poudel-297790244/
+        link: LinkedIn
+      - name: Shivan GC
+        title: Assistant Professor, Forest Economics and Environmental Policy
+        text: Studies the economics of logging businesses and the decisions behind timber supply in the Lake States. Co-author on both Michigan papers.
+        url: https://www.canr.msu.edu/people/shivan_gc
+        link: Faculty profile
+      - name: Emily Silver
+        title: Associate Professor, Human Dimensions of Forestry · Associate Chair and Director of Graduate Studies
+        text: A social scientist who studies how people shape forest outcomes, and leads Michigan's Wood Energy Team. Co-author on both Michigan papers.
+        url: https://www.canr.msu.edu/people/emily_huff
+        link: Faculty profile
+
+  - place: Oregon State University
+    short: OSU
+    years: "2023 – 2025"
+    unit: College of Forestry
+    lab: SSMART Forestry Lab
+    role: MSc in Sustainable Forest Management · Graduate Research Assistant
+    text: Where I asked whether the small trees cut to lower wildfire risk in eastern Oregon could feed mass timber plants, and what that would mean for rural jobs.
+    people:
+      - name: Woodam Chung
+        title: Stewart Professor of Forest Operations · Vice-President for Divisions, IUFRO
+        tag: Lab director
+        text: Leads the SSMART Forestry Lab, where I worked as a graduate research assistant and where my Oregon State thesis on turning restoration thinnings into mass timber took shape. Co-author on the eastern Oregon mass timber study.
+        url: https://directory.forestry.oregonstate.edu/node/7789
+        link: Faculty profile
+      - name: Andres Susaeta
+        title: Assistant Professor, Natural Resource Economics
+        text: A forest economist working on forest management under risk and uncertainty, optimization models and forest policy in the Pacific Northwest. Co-author on the eastern Oregon mass timber study.
+        url: https://directory.forestry.oregonstate.edu/node/8104
+        link: Faculty profile
+
+  - place: University of Maine
+    short: UMaine
+    years: "2025 – now"
+    unit: School of Forest Resources
+    lab: Forest Policy and Economics
+    role: Graduate research
+    text: Where I now study spruce budworm, wood supply and what an outbreak would put at risk for Maine's mills.
+    people:
+      - name: Adam Daigneault
+        title: Director, School of Forest Resources · E.L. Giddings Associate Professor of Forest Policy & Economics
+        text: Builds models of how policy and markets shape Maine's forest economy, timber supply and forest carbon, and heads UMaine's Forest Policy and Economics Lab.
+        url: https://forest.umaine.edu/faculty-staff/adam-daigneault/
+        link: Faculty profile
+      - name: Jianheng Zhao
+        title: Postdoctoral Researcher, School of Forest Resources
+        text: Models Maine's timber supply, landowner harvest decisions and forest carbon under different futures.
+        url: https://umaine.edu/forestpolicy/labmembers/
+        link: Lab page
+
+collaborators:
+  - name: Elliot Shannon
+    title: Senior Operational Analyst, Portland General Electric · PhD, Forestry and Statistics, MSU
+    text: Builds Bayesian models of forests across space and time. Co-author on both Michigan papers.
+    url: https://elliotshannon.github.io/
+    link: Website
+  - name: Roshni Sharma
+    title: Graduate Student, School of Forest Resources, University of Maine
+    text: Fellow graduate researcher at UMaine's School of Forest Resources.
+    url: https://www.linkedin.com/in/roshni-sharma1/
+    link: LinkedIn

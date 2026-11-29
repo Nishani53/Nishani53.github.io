@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head wrap">
+  <h1>People</h1>
+  <p class="lede">{{ people.intro }}</p>
+  <ul class="pstats" aria-label="At a glance">
+    <li><strong>{{ people.chapters|length }}</strong> universities</li>
+    <li><strong>{{ people.mentor_count }}</strong> mentors</li>
+    <li><strong>{{ people.collaborators|length }}</strong> collaborators</li>
+  </ul>
+</section>
+
+<div class="pchapters">
+  {% for c in people.chapters %}
+  {% set accent = ["forest", "sap", "sky"][loop.index0 % 3] %}
+  <section class="pchapter" aria-labelledby="ch-{{ loop.index }}" data-accent="{{ accent }}">
+    <div class="wrap pchapter-grid">
+      <header class="prail">
+        <span class="pnum" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+        <p class="pyears">{{ c.years }}</p>
+        <h2 id="ch-{{ loop.index }}">{{ c.place }}</h2>
+        <p class="plab">{{ c.lab }}<br><span>{{ c.unit }}</span></p>
+        <p class="prole">{{ c.role }}</p>
+        <p class="ptextrail">{{ c.text }}</p>
+      </header>
+      <div class="pgrid">
+        {% for p in c.people %}{% include "_person.html" %}{% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+{% if people.collaborators %}
+<section class="band tint" aria-labelledby="collab-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="collab-h">Collaborators</h2>
+      <p>Colleagues I research and write with.</p>
+    </div>
+    <div class="pgrid three">
+      {% set accent = "sap" %}
+      {% for p in people.collaborators %}{% include "_person.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
