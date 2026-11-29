@@ -1,0 +1,65 @@
+# Settings for the new site design (used by build.py).
+name: Naresh Khanal
+title: Naresh Khanal | Forest Economist
+url: https://nishani53.github.io
+description: Forest economist studying how wood moves from forests to mills and markets, and how mills, policy and forest disturbance shape harvests, prices and rural economies.
+tagline: Forest economist. I study how mills, markets, policy and disturbance shape what happens in working forests.
+email: khanal.nishani53@gmail.com
+portrait: /images/nkprofile.png
+cv_pdf: /files/Khanal_CV 2026.pdf
+links:
+  - {label: Google Scholar, url: "https://scholar.google.com/citations?user=oUChg58AAAAJ&hl=en"}
+  - {label: ORCID, url: "https://orcid.org/0009-0009-5408-109X"}
+  - {label: ResearchGate, url: "https://www.researchgate.net/profile/Naresh-Khanal"}
+  - {label: LinkedIn, url: "https://www.linkedin.com/in/nishani53"}
+  - {label: GitHub, url: "https://github.com/Nishani53"}
+nav:
+  - {label: Research, url: /publications/}
+  - {label: Writing, url: /writing/}
+  - {label: Talks, url: /talks/}
+  - {label: Teaching, url: /teaching/}
+  - {label: Gallery, url: /photographs/}
+  - {label: CV, url: /cv/}
+
+# Research themes shown on the home page. "papers" match words in publication titles.
+# "in_progress" lists unpublished work: keep it to a working title and a stage, no results.
+themes:
+  - title: Mass timber and the bioeconomy
+    text: Where should mass timber plants be built, can the forest supply them, and what do they add to local economies? I combine feedstock maps, facility-location models and IMPLAN input-output analysis for Michigan and the Pacific Northwest, including how restoration thinnings could feed them.
+    papers: [mass timber processing facilities in Michigan, small-diameter wood, Market our Worst Woods]
+  - title: Mills, markets and prices
+    text: How far does a mill reach for its wood, who competes for the same logs, and what happens to nearby harvests and stumpage prices when a mill closes or opens? I work with four decades of Michigan mill, harvest and timber sale data.
+    papers: [Historical Trends of Market Coverage, When Sawmills Close]
+    in_progress:
+      - {title: "Mill closures and timber harvest in Michigan", stage: "Manuscript in preparation"}
+      - {title: "Mill closures, mill openings and stumpage prices in Michigan", stage: "Manuscript in preparation"}
+  - title: Forest policy on private land
+    text: Do forest rules change where landowners actually cut? I use satellite-detected harvest and state records to measure how private landowners respond to new regulations.
+    papers: []
+    in_progress:
+      - {title: "Oregon's Private Forest Accord and streamside harvest", stage: "Manuscript in preparation"}
+  - title: Forest health and wood supply
+    text: Spruce budworm is building again in northern Maine. I study what an outbreak puts at risk for the mills that depend on spruce-fir wood, and when spraying or early salvage pays for itself.
+    papers: []
+    in_progress:
+      - {title: "A benefit-cost framework for spruce budworm management in Maine", stage: "Manuscript in preparation"}
+      - {title: "Spruce-fir timber volume at risk from spruce budworm across Maine's mill procurement zones", stage: "Underway"}
+
+# Journey shown on the home page (oldest first).
+journey:
+  - {year: "2015", place: "Pokhara, Nepal", text: "BSc in Forestry at the Institute of Forestry, Tribhuvan University, on a full scholarship."}
+  - {year: "2017", place: "Nepal Himalaya", text: "Principal investigator on a community-based snow leopard conflict project funded by Japan's Keidanren Nature Conservation Fund."}
+  - {year: "2019", place: "Bardia National Park", text: "Thesis fieldwork on the tiger prey base, and camera-trap work with the WWF-led Biome Health Project."}
+  - {year: "2021", place: "Michigan State University", text: "MSc in Forestry. Market reach of wood products and the case for mass timber in Michigan."}
+  - {year: "2023", place: "Oregon State University", text: "MSc in Sustainable Forest Management. Turning restoration thinnings into mass timber in eastern Oregon."}
+  - {year: "2024", place: "Stockholm, Sweden", text: "Presented at the IUFRO World Congress, the largest gathering of forest scientists in the world."}
+  - {year: "Now", place: "University of Maine", text: "Graduate research in the School of Forest Resources on spruce budworm, wood supply and Maine's mills."}
+
+# Methods and tools shown on the Research page.
+tools:
+  - title: Economics and modeling
+    items: [Forest resource economics, IMPLAN input-output analysis, Benefit-cost analysis, Difference-in-differences and event studies, Econometrics, Optimization]
+  - title: Spatial and technical
+    items: [ArcGIS Pro, Network Analyst, Service-area and facility-location models, Satellite harvest detection, FIA data, R, Python, Biomass and timber supply modeling]
+  - title: Management and planning
+    items: [Restoration optimization, Forest operations, Timber supply chain management, Forest inventory]

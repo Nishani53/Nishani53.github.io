@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head wrap">
+  <h1>Writing</h1>
+  <p class="lede">Everything I've written: peer-reviewed research, theses, op-eds in newspapers across the US, Canada and Nepal, and longer essays on Nepal's economy and climate.</p>
+  <div class="filters" role="group" aria-label="Show">
+    {% set kinds = [("", "Everything"), ("article", "Peer-reviewed publications"), ("thesis", "Theses"), ("oped", "Op-eds"), ("essay", "Essays"), ("contribution", "Contributions")] %}
+    {% for k, label in kinds %}
+    <button type="button" class="filter" data-filter="{{ k }}" aria-pressed="{{ 'true' if not k else 'false' }}">{{ label }} <span>{{ writing|length if not k else writing|selectattr("kind", "equalto", k)|list|length }}</span></button>
+    {% endfor %}
+  </div>
+</section>
+<section class="wrap">
+  <ol class="entries" data-filterable>
+    {% for w in writing %}
+    {% set label = {"article": "Peer-reviewed article", "thesis": "Thesis", "oped": "Op-ed", "essay": "Essay", "contribution": "Acknowledged contributor"}[w.kind] %}
+    <li class="entry" data-kind="{{ w.kind }}">
+      <span class="entry-year">{{ w.date.year }}</span>
+      <div class="entry-main">
+        <span class="entry-kind k-{{ w.kind }}">{{ label }}{% if w.kind == "oped" %}, {{ w.outlet }}{% endif %}</span>
+        <a class="entry-title" href="{{ w.url }}">{{ w.title|replace("Opinion: ", "") }}</a>
+        {% if w.kind != "essay" and w.kind != "oped" %}<span class="entry-venue">{{ w.venue }}</span>{% endif %}
+        <p class="entry-sum">{{ w.summary }}</p>
+      </div>
+      {% if w.link %}<a class="entry-out" href="{{ w.link }}" target="_blank" rel="noopener">{{ "Read in " ~ w.outlet if w.kind == "oped" else ("Read thesis" if w.kind == "thesis" else "Read paper") }}</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

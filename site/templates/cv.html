@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head wrap">
+  <h1>Curriculum vitae</h1>
+  <p class="lede">Forest economist trained in Nepal and the United States.</p>
+  <a class="btn" href="{{ site.cv_pdf|enc }}">Download the PDF</a>
+</section>
+<section class="wrap cv">
+  {% for s in sections %}
+  <div class="cv-section">
+    <h2>{{ s.title }}</h2>
+    <div class="cv-body">
+      {% if s.key == "publications" %}
+        <ul>{% for p in pubs %}<li><a href="{{ p.url }}">{{ p.title }}</a>. <em>{{ p.venue }}</em>, {{ p.date.year }}.</li>{% endfor %}</ul>
+      {% elif s.key.startswith("conference") %}
+        <ul>{% for t in talks %}<li><a href="{{ t.url }}">{{ t.short_title }}</a>. {{ t.venue }}, {{ t.location }}, {{ t.date|month }}.</li>{% endfor %}</ul>
+      {% elif s.key == "teaching" %}
+        <ul>{% for t in teaching %}<li><a href="{{ t.url }}">{{ t.title }}</a>. {{ t.venue }}, {{ t.date.year }}.</li>{% endfor %}</ul>
+      {% else %}
+        {{ s.html|safe }}
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

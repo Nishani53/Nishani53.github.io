@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+<section class="hero" aria-label="Introduction">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="hello"><span class="wave" aria-hidden="true">👋</span> Hi, I'm</p>
+    <h1 class="hero-name">Naresh<br><span class="hl">Khanal.</span></h1>
+    <p class="hero-line">I'm a <strong>forest economist</strong>. I follow wood from the forest to the mill to the market, and ask how mills, policy and pests change that trip for forests and rural towns.</p>
+    <p class="hero-actions">
+      <a class="btn" href="#mill-game">Play: build a mill</a>
+      <a class="btn ghost" href="/writing/">Read my work</a>
+    </p>
+  </div>
+  <aside class="hero-legend" aria-hidden="true">
+    <p class="readout"><strong id="reach">0</strong> forest stands in reach</p>
+    <p class="readout"><strong id="supply">0</strong> green tons a day</p>
+    <p class="hint">Move around: the mill follows you. Wood outside the dashed ring costs too much to haul.</p>
+  </aside>
+</section>
+
+<section class="band">
+  <div class="wrap intro">
+    <figure class="portrait">
+      <img src="{{ site.portrait|enc }}" alt="Naresh Khanal in a forest" width="520" height="650">
+      <figcaption class="tag">Forester, Nepal-trained</figcaption>
+      <span class="tag tag2" aria-hidden="true">Economist, US-tested</span>
+    </figure>
+    <div class="intro-text">
+      <h2>Forests are economies too.</h2>
+      <p>My work sits where economics, spatial analysis and policy meet: where a mass timber plant should go and whether the forest can feed it, what happens to harvests and prices when a mill closes, whether new forest rules change where owners cut, and what a spruce budworm outbreak puts at risk for Maine's mills.</p>
+      <p>I trained as a forester in Nepal, surveying the tiger's prey in Bardia and measuring trees for national volume tables, before graduate work at Michigan State, Oregon State and now the University of Maine. So I see forests both ways: as ecosystems, and as somebody's paycheck.</p>
+      <ul class="chips" aria-label="Methods I use">
+        <li>IMPLAN input-output</li><li>ArcGIS Network Analyst</li><li>Facility location</li><li>Causal inference</li><li>Satellite harvest data</li><li>Benefit-cost analysis</li><li>R and Python</li>
+      </ul>
+      <p class="intro-links"><a href="/cv/">Read the CV</a><a href="{{ site.cv_pdf|enc }}">Download CV (PDF)</a><a href="/publications/">Research</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" aria-labelledby="print-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="print-h">In print</h2>
+      <p>I write for newspapers about forests, wildfire, mass timber and Nepal's economy, so research reaches the people who make the decisions.</p>
+    </div>
+    <ol class="outlets">
+      {% for p in outlets %}
+      <li>
+        <a href="{{ p.link or p.url }}" target="_blank" rel="noopener">
+          <span class="outlet">{{ p.outlet }}</span>
+          <span class="headline">{{ p.title|replace("Opinion: ", "") }}</span>
+          <span class="when">{{ p.date|month }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="mill-game" aria-labelledby="game-h">
+  <div class="wrap game">
+    <div class="game-side">
+      <h2 id="game-h">Where would you build the mill?</h2>
+      <p>A mass timber plant needs a steady stream of logs, but every mile of hauling eats into the profit. Click the map to place your mill, and see how much wood you can buy and what it earns.</p>
+      <p>Then compare with the best site the computer finds by checking every spot.</p>
+      <p class="small">A toy version of the facility-location question in my <a href="{{ game_paper.url if game_paper else '/publications/' }}">Michigan mass timber research</a>. Real models use road networks, competing mills and decades of harvest data.</p>
+      <ul class="game-key">
+        <li><i style="background:#5f9e6e"></i>Forest stand (bigger = more wood)</li>
+        <li><i style="background:#e9a92c"></i>Your mill</li>
+        <li><i style="background:#5fa8c8"></i>Best site</li>
+      </ul>
+    </div>
+    <div class="board" id="board">
+      <canvas id="mill-canvas" aria-label="Forest map. Click to place a mill." role="img"></canvas>
+      <div class="board-prompt"><span>Click anywhere to build your mill</span></div>
+      <div class="board-bar">
+        <div class="score"><span>Your mill earns</span><strong id="you-score">–</strong></div>
+        <div class="score best"><span>Best possible</span><strong id="best-score">?</strong></div>
+        <p class="verdict" id="verdict" aria-live="polite">Pick a spot.</p>
+        <div class="board-actions">
+          <button class="btn gold" type="button" id="show-best">Show best site</button>
+          <button class="btn ghost" type="button" id="new-forest">New forest</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" aria-labelledby="themes-h">
+  <div class="wrap themes">
+    <div class="themes-side">
+      <h2 id="themes-h">What I work on</h2>
+      <p>{{ counts.papers }} peer-reviewed articles, {{ counts.opeds }} op-eds, {{ counts.talks }} conference talks and posters, and two master's theses on how wood, money and policy move through forested regions, with more on the way.</p>
+      <a class="eyebrowless" href="/publications/">More about the research</a>
+    </div>
+    <div class="themes-list">
+      {% for t in themes %}
+      <article class="theme">
+        <span class="theme-num">{{ loop.index }}</span>
+        <h3>{{ t.title }}</h3>
+        <p>{{ t.text }}</p>
+        {% for p in t["items"] %}
+        <a class="paper" href="{{ p.link if p.kind == 'oped' and p.link else p.url }}"><span class="paper-venue">{{ "Op-ed, " ~ p.outlet if p.kind == "oped" else p.venue }}, {{ p.date.year }}</span><span class="paper-title">{{ p.title }}</span></a>
+        {% endfor %}
+        {% for w in t.in_progress or [] %}
+        <p class="wip"><span class="wip-stage">{{ w.stage }}</span><span class="paper-title">{{ w.title }}</span></p>
+        {% endfor %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="atlas-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="atlas-h">Where the work has gone</h2>
+      <p>From fieldwork in Nepal's lowlands to conference halls in Stockholm. Jump between regions and click a pin to see what happened there.</p>
+    </div>
+    {% include "atlas.html" %}
+  </div>
+</section>
+
+<section class="band tint journey" aria-labelledby="journey-h">
+  <div class="wrap">
+    <h2 id="journey-h" class="big-h">The road so far</h2>
+    <ol>
+      {% for j in site.journey %}
+      <li>
+        <span class="j-year">{{ j.year }}</span>
+        <span class="j-place">{{ j.place }}</span>
+        <p>{{ j.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="strip-h">
+  <div class="wrap strip-head">
+    <h2 id="strip-h">From the field</h2>
+    <a href="/photographs/">Open the gallery</a>
+  </div>
+  <div class="strip-track" tabindex="0" aria-label="Photos, scroll sideways">
+    {% for ph in strip %}
+    <a href="{{ ph.full }}" class="strip-item" data-zoom-group="strip"><img src="{{ ph.thumb }}" alt="" loading="lazy"></a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="band tint contact">
+  <div class="wrap">
+    <h2>Let's talk forests.</h2>
+    <p>I'm glad to hear from researchers, journalists, land managers and students about forest economics, mass timber or wildfire policy.</p>
+    <a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>window.MAP_POINTS = {{ map_points|safe }};</script>
+<script src="/assets/vendor/d3-array.min.js" defer></script>
+<script src="/assets/vendor/d3-geo.min.js" defer></script>
+<script src="/assets/vendor/topojson-client.min.js" defer></script>
+<script src="/assets/atlas.js?v={{ asset_version }}" defer></script>
+<script src="/assets/hero.js?v={{ asset_version }}" defer></script>
+<script src="/assets/game.js?v={{ asset_version }}" defer></script>
+{% endblock %}

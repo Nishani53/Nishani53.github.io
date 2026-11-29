@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head wrap">
+  <h1>Talks</h1>
+  <p class="lede">{{ talks|length }} talks and posters at meetings of the International Society of Forest Resource Economics, the Society of American Foresters, IUFRO and others.</p>
+</section>
+<div class="wrap" style="margin-bottom:56px">{% include "atlas.html" %}</div>
+<section class="wrap">
+  {% for y, items in talk_years.items() %}
+  <div class="year-block">
+    <h2 class="year">{{ y }}</h2>
+    <ol class="entries">
+      {% for t in items %}
+      <li class="entry">
+        <span class="entry-year">{{ t.date.strftime("%b") }}</span>
+        <div class="entry-main">
+          <span class="entry-kind">{{ t.format }}, {{ t.location }}</span>
+          <a class="entry-title" href="{{ t.url }}">{{ t.short_title }}</a>
+          <span class="entry-venue">{{ t.venue }}</span>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script>window.MAP_POINTS = {{ map_points|safe }}; window.MAP_ONLY_TALKS = true;</script>
+<script src="/assets/vendor/d3-array.min.js" defer></script>
+<script src="/assets/vendor/d3-geo.min.js" defer></script>
+<script src="/assets/vendor/topojson-client.min.js" defer></script>
+<script src="/assets/atlas.js?v={{ asset_version }}" defer></script>
+{% endblock %}

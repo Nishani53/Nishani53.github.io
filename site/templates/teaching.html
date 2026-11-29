@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head wrap">
+  <h1>Teaching</h1>
+  <p class="lede">Teaching assistant for graduate and undergraduate courses in forest economics and operations.</p>
+</section>
+<section class="wrap">
+  <ol class="entries">
+    {% for t in teaching %}
+    <li class="entry">
+      <span class="entry-year">{{ t.date.year }}</span>
+      <div class="entry-main">
+        <span class="entry-kind">{{ t.type }}, {{ t.location }}</span>
+        <a class="entry-title" href="{{ t.url }}">{{ t.title }}</a>
+        <span class="entry-venue">{{ t.venue }}</span>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

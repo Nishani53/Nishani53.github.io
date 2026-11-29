@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head wrap">
+  <h1>Gallery</h1>
+  <p class="lede">{{ photo_count }} photos from fieldwork in Nepal, conferences, campus life and field dialogues. Click any photo to see it full screen.</p>
+  <nav class="album-index" aria-label="Albums">
+    {% for g in gallery.groups %}{% for a in g.albums %}<a href="#{{ a.slug }}">{{ a.title }}</a>{% endfor %}{% endfor %}
+  </nav>
+</section>
+{% for g in gallery.groups %}
+<section class="wrap group">
+  <h2 class="group-title">{{ g.group }}</h2>
+  {% for a in g.albums %}
+  <article class="album" id="{{ a.slug }}">
+    <div class="album-text">
+      <h3>{{ a.title }}</h3>
+      {{ a.html|safe }}
+    </div>
+    <div class="album-grid">
+      {% for ph in a["items"] %}
+      <a href="{{ ph.full }}" data-zoom-group="{{ a.slug }}"><img src="{{ ph.thumb }}" alt="{{ a.title }}, photo {{ loop.index }}" loading="lazy"></a>
+      {% endfor %}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% set description = item.summary %}
+{% block content %}
+<article class="item{% if essay %} essay-page{% endif %}">
+  <header class="page-head wrap narrow">
+    <a class="back" href="{{ section[1] }}">{{ section[0] }}</a>
+    <h1>{{ title }}</h1>
+    <p class="item-meta">
+      {% if item.venue %}<span>{{ item.venue }}</span>{% endif %}
+      {% if item.location %}<span>{{ item.location }}</span>{% endif %}
+      <span>{{ item.date|nice }}</span>
+      {% if essay %}<span class="read-time">{{ item.minutes }} min read</span>{% endif %}
+    </p>
+    {% if item.link %}<a class="btn" href="{{ item.link }}" target="_blank" rel="noopener">{{ "Read it in " ~ item.outlet if item.outlet else "Read the full paper" }}</a>{% endif %}
+  </header>
+  <div class="wrap narrow prose">
+    {{ item.html|safe }}
+    {% if item.citation %}<p class="citation"><strong>Cite as:</strong> {{ item.citation|striptags }}</p>{% endif %}
+  </div>
+</article>
+{% endblock %}

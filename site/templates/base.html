@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <meta property="og:title" content="{{ title or site.title }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:image" content="{{ site.url }}{{ site.portrait|enc }}">
+  <meta name="theme-color" content="#1e6b4e">
+  <script>try{var t=localStorage.getItem("theme");if(t||matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme=t||"dark"}catch(e){}</script>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon-180x180.png">
+  <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  {% block head %}{% endblock %}
+  <link rel="stylesheet" href="/assets/style.css?v={{ asset_version }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="mark" href="/" aria-label="{{ site.name }}, home">
+        <span class="mono" aria-hidden="true">NK</span><span class="mark-name">{{ site.name }}</span>
+      </a>
+      <nav id="nav-links" aria-label="Main">
+        {% for item in site.nav %}
+        <a href="{{ item.url }}"{% if page_url.startswith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% endfor %}
+      </nav>
+      <div class="tools">
+        <button class="icon-btn search-btn" type="button" aria-label="Search the site (Ctrl+K)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-btn theme-btn" type="button" aria-label="Switch light or dark mode">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <div class="grove" id="grove" title="Click to plant a tree">
+    <canvas id="grove-canvas" aria-hidden="true"></canvas>
+    <p class="grove-note" aria-live="polite">Click anywhere here to plant a tree. <strong id="grove-count"></strong></p>
+  </div>
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div>
+        <p class="foot-name">{{ site.name }}</p>
+        <p class="foot-line">Forest economics, mass timber and the markets that keep forests healthy.</p>
+      </div>
+      <div class="foot-links">
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        {% for l in site.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
+      </div>
+    </div>
+    <div class="wrap foot-small">© {{ year }} {{ site.name }}</div>
+  </footer>
+
+  <div class="palette" id="palette" hidden role="dialog" aria-modal="true" aria-label="Search the site">
+    <div class="palette-box">
+      <input type="search" placeholder="Search papers, op-eds, talks, essays…" aria-label="Search" autocomplete="off">
+      <ul role="listbox"></ul>
+      <p class="palette-foot">↑ ↓ to move, Enter to open, Esc to close</p>
+    </div>
+  </div>
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" type="button" aria-label="Close">Close</button>
+    <button class="lb-prev" type="button" aria-label="Previous photo">‹</button>
+    <img alt="">
+    <button class="lb-next" type="button" aria-label="Next photo">›</button>
+    <p class="lb-count" aria-live="polite"></p>
+  </div>
+  <script>window.SITE_BASE = "{{ base }}";</script>
+  <script src="/assets/site.js?v={{ asset_version }}" defer></script>
+  <script src="/assets/forest.js?v={{ asset_version }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

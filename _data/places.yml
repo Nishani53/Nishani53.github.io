@@ -1,0 +1,20 @@
+# Coordinates for places on the map. Talk "location" values are matched to these names.
+Traverse City, Michigan: [44.763, -85.621]
+Kalamazoo, Michigan: [42.292, -85.587]
+Baltimore, Maryland: [39.290, -76.612]
+Lansing, Michigan: [42.733, -84.555]
+East Lansing, Michigan: [42.737, -84.484]
+Houston, Texas: [29.760, -95.370]
+Sacramento, California: [38.581, -121.494]
+Portland, Oregon: [45.515, -122.679]
+Corvallis, Oregon: [44.565, -123.262]
+Stockholm, Sweden: [59.329, 18.069]
+Portland, Maine: [43.661, -70.255]
+# Places that are not talks (fieldwork, study) - shown with their own label.
+extra:
+  - {name: "Pokhara, Nepal", latlng: [28.210, 83.986], kind: Study, text: "BSc in Forestry, Institute of Forestry"}
+  - {name: "Bardia National Park, Nepal", latlng: [28.383, 81.500], kind: Fieldwork, text: "Tiger prey base and camera-trap surveys"}
+  - {name: "Lowland Nepal", latlng: [28.700, 80.600], kind: Fieldwork, text: "Forest inventory and national volume tables"}
+  - {name: "Nepal Himalaya", latlng: [28.800, 83.600], kind: Fieldwork, text: "Snow leopard conflict mitigation project"}
+  - {name: "Pacific Northwest", latlng: [45.330, -121.700], kind: Fieldwork, text: "The Forests Dialogue field visit, 2025"}
+  - {name: "Orono, Maine", latlng: [44.901, -68.672], kind: Study, text: "University of Maine: current work on spruce budworm and wood supply"}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head wrap">
+  <h1>Research</h1>
+  <p class="lede">I study the economics of forests as working landscapes: where wood can be processed, who competes for it, how mill closures and forest rules change harvests and prices, and what insect outbreaks put at risk.</p>
+  <p class="hero-actions"><a class="btn" href="/writing/">All publications and op-eds</a><a class="btn ghost" href="{{ site.links[0].url }}" target="_blank" rel="noopener">Google Scholar</a></p>
+</section>
+<section class="wrap">
+  <div class="research-grid">
+    {% for t in themes %}
+    <article class="r-card">
+      <span class="theme-num">{{ loop.index }}</span>
+      <h2>{{ t.title }}</h2>
+      <p>{{ t.text }}</p>
+      {% for p in t["items"] %}
+      <a class="paper" href="{{ p.link if p.kind == 'oped' and p.link else p.url }}"><span class="paper-venue">{{ "Op-ed, " ~ p.outlet if p.kind == "oped" else p.venue }}, {{ p.date.year }}</span><span class="paper-title">{{ p.title }}</span></a>
+      {% endfor %}
+      {% for w in t.in_progress or [] %}
+      <p class="wip"><span class="wip-stage">{{ w.stage }}</span><span class="paper-title">{{ w.title }}</span></p>
+      {% endfor %}
+    </article>
+    {% endfor %}
+  </div>
+
+  <h2 class="big-h">How I work</h2>
+  <div class="tools-list">
+    {% for group in site.tools %}
+    <div>
+      <h3>{{ group.title }}</h3>
+      <ul>{% for t in group["items"] %}<li>{{ t }}</li>{% endfor %}</ul>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2 class="big-h">Peer-reviewed publications</h2>
+  <ol class="entries">
+    {% for p in articles %}
+    <li class="entry">
+      <span class="entry-year">{{ p.date.year }}</span>
+      <div class="entry-main">
+        <a class="entry-title" href="{{ p.url }}">{{ p.title }}</a>
+        <span class="entry-venue">{{ p.venue }}</span>
+        <p class="entry-sum">{{ p.summary }}</p>
+      </div>
+      {% if p.link %}<a class="entry-out" href="{{ p.link }}" target="_blank" rel="noopener">Read paper</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

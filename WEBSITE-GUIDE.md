@@ -1,0 +1,25 @@
+# How this website works
+
+The site is built by `build.py` from the same content files as before. GitHub rebuilds and publishes it
+automatically each time you change something (about 2 minutes).
+
+## Adding things (same as before)
+- **New paper, thesis or op-ed:** add a `.md` file to `_publications/` (copy an existing one).
+  Use `type: "Journal Article"`, `"Thesis"`, `"OpEd"` or `"Acknowledged Contributor"`.
+- **New talk:** add a `.md` file to `_talks/`. If its `location` is a new city, add the city's
+  coordinates to `_data/places.yml` so it appears on the map.
+- **New essay:** add a `.md` file to `_posts/`.
+- **CV:** edit `_pages/cv.md`. Replace `files/Khanal_CV 2026.pdf` to update the PDF.
+- **Photos:** put them in `images/` and list them in `_data/gallery.yml`. Big photos are shrunk
+  automatically on the website; your originals stay untouched.
+
+## Changing the home page
+Edit `_data/site.yml`: your one-line tagline, profile links, the three research themes,
+and the "road so far" timeline.
+
+## Design files
+`site/templates/` (page layouts), `site/static/style.css` (colors, fonts, spacing),
+`site/static/hero.js` (the animated forest-to-mill map).
+
+## Going back to the old design
+Settings → Pages → Source: "Deploy from a branch". The old Jekyll files are still in the repository.
