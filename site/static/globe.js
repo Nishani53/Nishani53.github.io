@@ -88,16 +88,16 @@
       ctx.clearRect(0, 0, w, h);
       // soft atmosphere
       let g = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.12);
-      g.addColorStop(0, "rgba(124,196,160,0.35)"); g.addColorStop(1, "rgba(124,196,160,0)");
+      g.addColorStop(0, "rgba(220,245,232,0.45)"); g.addColorStop(1, "rgba(220,245,232,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.12, 0, 2 * Math.PI); ctx.fill();
       // ocean
       g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-      g.addColorStop(0, "#1d5a45"); g.addColorStop(1, "#0b2a20");
+      g.addColorStop(0, "#2f7f66"); g.addColorStop(1, "#164a3a");
       ctx.fillStyle = g; ctx.beginPath(); this.path({ type: "Sphere" }); ctx.fill();
       ctx.strokeStyle = "rgba(255,255,255,0.06)"; ctx.lineWidth = 0.6; ctx.beginPath(); this.path(this.grat); ctx.stroke();
       if (this.land) {
-        ctx.fillStyle = "#3d7a5f"; ctx.beginPath(); this.path(this.land); ctx.fill();
-        ctx.strokeStyle = "rgba(10,40,30,0.55)"; ctx.lineWidth = 0.5; ctx.beginPath(); this.path(this.borders); ctx.stroke();
+        ctx.fillStyle = "#86c4a3"; ctx.beginPath(); this.path(this.land); ctx.fill();
+        ctx.strokeStyle = "rgba(22,74,58,0.55)"; ctx.lineWidth = 0.6; ctx.beginPath(); this.path(this.borders); ctx.stroke();
       }
       // visitors
       const center = [-this.rot[0], -this.rot[1]];
@@ -109,8 +109,9 @@
         const [x, y] = this.proj([p.lon, p.lat]);
         const r = this.radiusOf(p);
         const pulse = reduce ? 1 : 1 + 0.25 * Math.sin(t * 2 + i * 1.7);
-        ctx.fillStyle = "rgba(242,190,85,0.22)"; ctx.beginPath(); ctx.arc(x, y, r * 2.1 * pulse, 0, 2 * Math.PI); ctx.fill();
-        ctx.fillStyle = p === this.hover ? "#fff3cf" : "#f2be55"; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
+        ctx.fillStyle = "rgba(255,206,98,0.35)"; ctx.beginPath(); ctx.arc(x, y, r * 2.1 * pulse, 0, 2 * Math.PI); ctx.fill();
+        ctx.fillStyle = p === this.hover ? "#fff3cf" : "#f6b93b"; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
+        ctx.strokeStyle = "rgba(92,56,0,0.55)"; ctx.lineWidth = 1; ctx.stroke();
         this.onscreen.push({ p, x, y, r });
       }
       // light from the top left

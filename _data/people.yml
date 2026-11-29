@@ -70,6 +70,12 @@ chapters:
         text: A forest economist working on forest management under risk and uncertainty, optimization models and forest policy in the Pacific Northwest. Co-author on the eastern Oregon mass timber study.
         url: https://directory.forestry.oregonstate.edu/node/8104
         link: Faculty profile
+      - name: John S. Hogland
+        photo: /images/people/john-hogland.jpg
+        title: Research Forester, USDA Forest Service, Rocky Mountain Research Station
+        text: Builds spatial, statistical and machine-learning tools for remote sensing and natural resources. Co-author on the eastern Oregon mass timber study.
+        url: https://research.fs.usda.gov/about/people/john.s.hogland
+        link: Forest Service profile
 
   - place: University of Maine
     short: UMaine
@@ -99,12 +105,6 @@ collaborators:
     text: Builds Bayesian models of forests across space and time. Co-author on both Michigan papers.
     url: https://elliotshannon.github.io/
     link: Website
-  - name: John S. Hogland
-    photo: /images/people/john-hogland.jpg
-    title: Research Forester, USDA Forest Service, Rocky Mountain Research Station
-    text: Builds spatial, statistical and machine-learning tools for remote sensing and natural resources. Co-author on the eastern Oregon mass timber study.
-    url: https://research.fs.usda.gov/about/people/john.s.hogland
-    link: Forest Service profile
   - name: Roshni Sharma
     photo: /images/people/roshni-sharma.jpg
     title: Graduate Student, School of Forest Resources, University of Maine
