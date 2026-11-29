@@ -406,6 +406,11 @@ def main() -> None:
     gallery = yaml.safe_load((ROOT / "_data" / "gallery.yml").read_text(encoding="utf-8"))
     places = yaml.safe_load((ROOT / "_data" / "places.yml").read_text(encoding="utf-8"))
     people = load_people()
+    # Bluesky account id (never changes, unlike the handle). Read from .well-known/atproto-did
+    # so the Bluesky page keeps working even if Bluesky briefly cannot verify the handle.
+    did_file = ROOT / ".well-known" / "atproto-did"
+    if site.get("bluesky") and not site.get("bluesky_did") and did_file.exists():
+        site["bluesky_did"] = did_file.read_text(encoding="utf-8").strip()
     for item in site.get("nav", []):
         if item.get("children"):
             item["children"] = [c for c in item["children"] if not c.get("needs") or site.get(c["needs"])]
@@ -588,6 +593,10 @@ def main() -> None:
         shutil.copytree(ROOT / "files", OUT / "files")
     for extra in ROOT.glob("google*.html"):
         shutil.copy2(extra, OUT / extra.name)
+    # .well-known/atproto-did proves to Bluesky that @nishani53.github.io is this account.
+    # Without it on the live site, Bluesky marks the handle invalid and the Bluesky page breaks.
+    if (ROOT / ".well-known").exists():
+        shutil.copytree(ROOT / ".well-known", OUT / ".well-known")
     (OUT / ".nojekyll").write_text("")
     # search index for the Ctrl+K palette
     kinds = {"article": "Peer-reviewed article", "thesis": "Thesis", "oped": "Op-ed", "essay": "Essay",

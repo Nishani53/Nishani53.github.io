@@ -5,6 +5,7 @@
   const root = document.getElementById("bsky");
   if (!root) return;
   const handle = root.dataset.handle;
+  const actor = root.dataset.actor || handle;   // the account id (did:plc:…) works even if the handle is unverified
   const API = "https://public.api.bsky.app/xrpc/";
   const list = document.getElementById("bsky-posts");
   const more = document.getElementById("bsky-more");
@@ -15,7 +16,8 @@
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const fmt = new Intl.NumberFormat("en-US", { notation: "compact" });
   const when = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-  const postUrl = (post) => `https://bsky.app/profile/${post.author.handle}/post/${post.uri.split("/").pop()}`;
+  const postUrl = (post) => `https://bsky.app/profile/${post.author.did || post.author.handle}/post/${post.uri.split("/").pop()}`;
+  const shownHandle = (h) => (!h || h === "handle.invalid" ? handle : h);
   const safeUrl = (u) => (typeof u === "string" && /^https?:\/\//i.test(u) ? u : null);
   const get = (method, params) => fetch(API + method + "?" + new URLSearchParams(params)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
 
@@ -100,7 +102,7 @@
     const head = el("header", "bsky-head");
     if (post.author.avatar) { const av = el("img", "bsky-av"); av.src = post.author.avatar; av.alt = ""; av.loading = "lazy"; head.append(av); }
     const who = el("span", "bsky-who");
-    who.append(el("strong", null, post.author.displayName || post.author.handle), el("span", null, "@" + post.author.handle));
+    who.append(el("strong", null, post.author.displayName || shownHandle(post.author.handle)), el("span", null, "@" + shownHandle(post.author.handle)));
     head.append(who);
     art.append(head);
     const text = el("p", "bsky-text"); text.append(richText(post.record.text, post.record.facets));
@@ -119,7 +121,7 @@
   function load() {
     more.disabled = true;
     status.textContent = list.children.length ? "Loading more…" : "Loading posts…";
-    const params = { actor: handle, limit: 20, filter: "posts_no_replies" };
+    const params = { actor, limit: 20, filter: "posts_no_replies" };
     if (cursor) params.cursor = cursor;
     get("app.bsky.feed.getAuthorFeed", params).then((d) => {
       (d.feed || []).forEach((item) => { if (item.post && item.post.record) list.append(card(item)); });
@@ -138,9 +140,9 @@
   }
 
   // profile header
-  get("app.bsky.actor.getProfile", { actor: handle }).then((p) => {
+  get("app.bsky.actor.getProfile", { actor }).then((p) => {
     if (p.avatar) { const av = document.getElementById("bsky-avatar"); av.src = p.avatar; av.hidden = false; }
-    document.getElementById("bsky-name").textContent = p.displayName || p.handle;
+    document.getElementById("bsky-name").textContent = p.displayName || shownHandle(p.handle);
     if (p.description) document.getElementById("bsky-bio").textContent = p.description;
     document.getElementById("bsky-stats").textContent =
       `${fmt.format(p.postsCount || 0)} posts · ${fmt.format(p.followersCount || 0)} followers · ${fmt.format(p.followsCount || 0)} following`;
