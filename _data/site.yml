@@ -45,6 +45,7 @@ nav:
       - {label: "Everything", url: "/writing/", note: "All papers, op-eds and essays"}
       - {label: "Bluesky", url: "/bluesky/", note: "Short notes, live from Bluesky", needs: bluesky}
   - {label: "Teaching", url: "/teaching/"}
+  - {label: "Opportunities", url: "/grad-assistantships-usa/"}
   - {label: "Contact", url: "/#contact"}
 
 # Research themes shown on the home page. "papers" match words in publication titles.

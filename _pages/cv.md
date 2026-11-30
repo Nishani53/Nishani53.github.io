@@ -76,6 +76,10 @@ Teaching
     {% include archive-single-cv.html %}
   {% endfor %}</ul>
 
+Service and Outreach
+======
+* **2026–present: Creator and maintainer, [Grad Assistantships USA](https://nishani53.github.io/grad-assistantships-usa/)**, a free website that lists funded MS and PhD positions in forestry, agriculture and natural resources across the United States and Canada, updated every morning.
+
 PROFESSIONAL AFFILIATIONS
 ======
 * **2024: Communication Officer**, Graduate Student Council (GSC), College of Forestry, OSU.

@@ -232,3 +232,20 @@
     }
   });
 })();
+
+// Home: today's number of open positions on Grad Assistantships USA (same website address, so no special permission needed)
+(() => {
+  const box = document.querySelector("[data-opps]");
+  if (!box) return;
+  fetch(box.dataset.opps, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    const n = d && Number(d.count);
+    if (!n) return;
+    box.hidden = false;
+    const num = box.querySelector(".opps-num");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still) { num.textContent = n.toLocaleString(); return; }
+    const t0 = performance.now();
+    const step = (t) => { const p = Math.min(1, (t - t0) / 1000); num.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))).toLocaleString(); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }).catch(() => {});
+})();

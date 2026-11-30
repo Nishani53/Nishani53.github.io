@@ -766,3 +766,18 @@ body.lb-open, body.pal-open { overflow: hidden; }
 .follow a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--sap); padding-bottom: 1px; }
 .follow a:hover { color: var(--forest); }
 .follow svg { width: 15px; height: 15px; fill: currentColor; }
+
+/* Home: link to Grad Assistantships USA, with today's live count */
+.opps-band { padding-top: 0; }
+.opps-card { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: clamp(28px, 4vw, 48px); border-radius: 28px; overflow: hidden; color: #eef4ec; text-decoration: none; background: radial-gradient(700px 300px at 85% 20%, #1f5a40 0%, transparent 70%), linear-gradient(135deg, #0c2217, #143524); box-shadow: var(--shadow); transition: transform .3s, box-shadow .3s; }
+.opps-card::after { content: ""; position: absolute; right: -120px; bottom: -160px; width: 420px; height: 420px; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 16px, rgba(159, 224, 183, .12) 16px 18px); pointer-events: none; }
+.opps-card:hover { transform: translateY(-4px); color: #fff; }
+.opps-text { position: relative; z-index: 1; max-width: 40em; }
+.opps-kicker { margin: 0 0 8px; font: 600 .95rem var(--display); color: #e9a92c; letter-spacing: .02em; }
+.opps-card h2 { margin: 0 0 10px; color: #fff; font-size: clamp(2rem, 4vw, 3rem); }
+.opps-card p { color: rgba(238, 244, 236, .85); }
+.opps-cta { display: inline-flex; gap: 8px; margin-top: 8px; padding: 10px 18px; border-radius: 999px; background: #e9a92c; color: #10261f; font: 700 1rem var(--display); }
+.opps-stat { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 170px; }
+.opps-num { font: 700 clamp(3.4rem, 7vw, 5.4rem)/1 var(--display); color: #fff; font-variant-numeric: tabular-nums; }
+.opps-label { margin-top: 6px; color: rgba(238, 244, 236, .8); font-size: 1rem; }
+@media (max-width: 760px) { .opps-card { flex-direction: column-reverse; align-items: flex-start; gap: 18px; } .opps-stat { align-items: flex-start; text-align: left; } }
