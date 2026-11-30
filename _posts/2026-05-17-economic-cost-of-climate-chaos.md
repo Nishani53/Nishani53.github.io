@@ -8,6 +8,8 @@ tags:
   - Disaster Risk Finance
   - Agriculture
   - Hydropower
+image: "/images/BNP/IMG_3081.JPG"
+image_alt: "A wide river under hazy skies in Bardia, western Nepal"
 ---
 
 The alerts issued by the U.S. National Oceanic and Atmospheric Administration (NOAA) in mid-May 2026 are no mere environmental alerts. Rather, they strike a blow to Nepal’s financial base. According to the NOAA predictions, there is an 82% likelihood of the development of a powerful El Niño by July. The United Nations Economic and Social Commission for Asia and the Pacific (ESCAP) has made a different alert about the instability of the monsoon season in South Asia. Together, these signals spell trouble that goes well beyond flooded fields and displaced families. They threaten the country's balance sheet.

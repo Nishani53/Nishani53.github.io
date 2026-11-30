@@ -3,19 +3,25 @@
 <section class="page-head wrap">
   <h1>Writing</h1>
   <p class="lede">Everything I've written: peer-reviewed research, theses, op-eds in newspapers across the US, Canada and Nepal, and longer essays on Nepal's economy and climate.</p>
+  <p class="follow">Follow new pieces:
+    <a href="/feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="18.5" r="2.5"/><path d="M3 10.5a10.5 10.5 0 0 1 10.5 10.5h-3A7.5 7.5 0 0 0 3 13.5zM3 4a17 17 0 0 1 17 17h-3A14 14 0 0 0 3 7z"/></svg>RSS feed</a>
+    {% if site.bluesky %}<a href="https://bsky.app/profile/{{ site.bluesky }}" target="_blank" rel="noopener"><svg viewBox="0 0 600 530" aria-hidden="true"><path d="M136 44c69 52 143 157 170 213 27-56 101-161 170-213 50-37 130-66 130 26 0 18-10 154-16 176-21 76-99 95-168 83 120 21 151 89 85 156-125 128-180-32-194-73-3-8-4-11-4-8 0-3-1 0-4 8-14 41-69 201-194 73-66-67-35-135 85-156-69 12-147-7-168-83-6-22-16-158-16-176 0-92 80-63 130-26z"/></svg>Bluesky</a>{% endif %}
+  </p>
   <div class="filters" role="group" aria-label="Show">
-    {% set kinds = [("", "Everything"), ("article", "Peer-reviewed publications"), ("thesis", "Theses"), ("oped", "Op-eds"), ("essay", "Essays"), ("contribution", "Contributions")] %}
+    {% set own = writing|rejectattr("kind", "equalto", "contribution")|list %}
+    {% set kinds = [("", "Everything"), ("article", "Peer-reviewed publications"), ("thesis", "Theses"), ("oped", "Op-eds"), ("essay", "Essays")] %}
     {% for k, label in kinds %}
-    <button type="button" class="filter" data-filter="{{ k }}" aria-pressed="{{ 'true' if not k else 'false' }}">{{ label }} <span>{{ writing|length if not k else writing|selectattr("kind", "equalto", k)|list|length }}</span></button>
+    <button type="button" class="filter" data-filter="{{ k }}" aria-pressed="{{ 'true' if not k else 'false' }}">{{ label }} <span>{{ own|length if not k else own|selectattr("kind", "equalto", k)|list|length }}</span></button>
     {% endfor %}
   </div>
 </section>
 <section class="wrap">
   <ol class="entries" data-filterable>
-    {% for w in writing %}
+    {% for w in own %}
     {% set label = {"article": "Peer-reviewed article", "thesis": "Thesis", "oped": "Op-ed", "essay": "Essay", "contribution": "Acknowledged contributor"}[w.kind] %}
-    <li class="entry" data-kind="{{ w.kind }}">
+    <li class="entry{% if w.image or w.figure %} has-pic{% endif %}" data-kind="{{ w.kind }}">
       <span class="entry-year">{{ w.date.year }}</span>
+      {% include "_entry_pic.html" %}
       <div class="entry-main">
         <span class="entry-kind k-{{ w.kind }}">{{ label }}{% if w.kind == "oped" %}, {{ w.outlet }}{% endif %}</span>
         <a class="entry-title" href="{{ w.url }}">{{ w.title|replace("Opinion: ", "") }}</a>
@@ -26,5 +32,21 @@
     </li>
     {% endfor %}
   </ol>
+  {% set also = writing|selectattr("kind", "equalto", "contribution")|list %}
+  {% if also %}
+  <section class="also" id="also" aria-labelledby="also-h" data-show-with-all>
+    <h2 id="also-h">Also contributed to</h2>
+    <p class="also-lede">Studies where the authors acknowledge my fieldwork, data collection or inventory work.</p>
+    <ul class="also-list">
+      {% for w in also %}
+      <li>
+        <span class="also-year">{{ w.date.year }}</span>
+        <span class="also-main"><a href="{{ w.url }}">{{ w.title }}</a> <span class="also-venue">{{ w.venue }}</span></span>
+        {% if w.link %}<a class="also-out" href="{{ w.link }}" target="_blank" rel="noopener">Read paper</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 </section>
 {% endblock %}

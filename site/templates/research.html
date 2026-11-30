@@ -8,7 +8,7 @@
 <section class="wrap">
   <div class="research-grid">
     {% for t in themes %}
-    <article class="r-card">
+    <article class="r-card" id="theme-{{ loop.index }}">
       <span class="theme-num">{{ loop.index }}</span>
       <h2>{{ t.title }}</h2>
       <p>{{ t.text }}</p>
@@ -36,8 +36,9 @@
   {% if total_citations %}<p class="cite-total">Cited {{ total_citations }} {{ "time" if total_citations == 1 else "times" }} so far, according to <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>. Counts update each time the site is rebuilt.</p>{% endif %}
   <ol class="entries">
     {% for p in articles %}
-    <li class="entry">
+    <li class="entry{% if p.figure %} has-pic{% endif %}">
       <span class="entry-year">{{ p.date.year }}</span>
+      {% set w = p %}{% include "_entry_pic.html" %}
       <div class="entry-main">
         <a class="entry-title" href="{{ p.url }}">{{ p.title }}</a>
         <span class="entry-venue">{{ p.venue }}</span>{% include "_cited.html" %}

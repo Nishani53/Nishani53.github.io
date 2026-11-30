@@ -708,3 +708,61 @@ body.lb-open, body.pal-open { overflow: hidden; }
 .share-btn svg.stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .share-btn[hidden] { display: none; }
 @media (max-width: 520px) { .share-btn { padding: 0 12px; } .share-btn span { font-size: .9rem; } }
+
+/* Home: research themes as four compact cards (full detail lives on the Research page) */
+.themes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.theme-card { display: flex; flex-direction: column; gap: 10px; padding: 26px; background: var(--card); border: 1px solid var(--rule); border-radius: 22px; color: var(--ink); text-decoration: none; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.theme-card:hover, .theme-card:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--forest); }
+.theme-card .theme-num { margin-bottom: 2px; }
+.theme-card h3 { font-size: clamp(1.35rem, 2vw, 1.6rem); margin: 0; }
+.theme-card p { margin: 0; color: var(--ink-soft); font-size: 1.04rem; flex: 1; }
+.theme-meta { font: 600 .95rem var(--display); color: var(--forest); }
+.r-card { scroll-margin-top: 100px; }
+.r-card:target { border-color: var(--forest); box-shadow: 0 0 0 3px var(--sap-soft); }
+@media (max-width: 720px) { .themes-grid { grid-template-columns: 1fr; } }
+
+/* Photos for essays and op-eds, figures for papers */
+.entry.has-pic { grid-template-columns: 96px 168px minmax(0, 1fr) auto; }
+.entry-pic { display: block; width: 168px; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--paper-2); border: 1px solid var(--rule); }
+.entry-pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.entry-pic.is-figure { background: #fff; }
+.entry-pic.is-figure img { object-fit: cover; object-position: 50% 40%; }
+.entry:hover .entry-pic img { transform: scale(1.04); }
+.item-photo { margin: 8px auto 44px; }
+.item-photo img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 22px; background: var(--paper-2); cursor: zoom-in; }
+.item-photo figcaption, .item-figure figcaption { margin-top: 10px; font-size: .95rem; color: var(--ink-soft); }
+.item-figure { margin: 8px auto 40px; }
+.item-figure img { display: block; width: auto; max-width: 100%; margin: 0 auto; border-radius: 16px; border: 1px solid var(--rule); background: #fff; cursor: zoom-in; }
+.zoom-hint { white-space: nowrap; }
+@media (max-width: 1000px) {
+  .entry.has-pic { grid-template-columns: 96px 120px minmax(0, 1fr) auto; }
+  .entry-pic { width: 120px; }
+}
+@media (max-width: 760px) {
+  /* phones: a small square picture beside the year, so the list stays short */
+  .entry.has-pic { grid-template-columns: minmax(0, 1fr) 76px; align-items: center; }
+  .entry.has-pic .entry-year { grid-column: 1; grid-row: 1; }
+  .entry.has-pic .entry-pic { grid-column: 2; grid-row: 1; width: 76px; aspect-ratio: 1; border-radius: 12px; }
+  .entry.has-pic .entry-main, .entry.has-pic .entry-out { grid-column: 1 / -1; }
+  .item-photo img { aspect-ratio: 3 / 2; border-radius: 16px; }
+}
+
+/* Writing: "Also contributed to" (acknowledged contributions, kept apart from my own papers) */
+.also { margin: -32px 0 80px; padding: 28px 30px; background: var(--paper-2); border-radius: 22px; scroll-margin-top: 100px; }
+.also[hidden] { display: none; }
+.also h2 { font-size: clamp(1.4rem, 2.2vw, 1.7rem); margin: 0 0 6px; }
+.also-lede { margin: 0 0 14px; color: var(--ink-soft); font-size: 1rem; }
+.also-list { list-style: none; margin: 0; padding: 0; }
+.also-list li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--rule); font-size: 1.02rem; }
+.also-year { font: 700 1rem var(--display); color: var(--forest); }
+.also-main a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.also-main a:hover { color: var(--forest); text-decoration: underline; }
+.also-venue { display: block; font-size: .92rem; font-style: italic; color: var(--ink-soft); }
+.also-out { font: 600 .92rem var(--display); white-space: nowrap; }
+@media (max-width: 640px) { .also { padding: 22px 18px; } .also-list li { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Writing: follow links (RSS, Bluesky) */
+.follow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: -6px 0 22px; font: 500 .98rem var(--display); color: var(--ink-soft); }
+.follow a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--sap); padding-bottom: 1px; }
+.follow a:hover { color: var(--forest); }
+.follow svg { width: 15px; height: 15px; fill: currentColor; }

@@ -9,6 +9,9 @@ date: 2026-07-23
 venue: 'Trees, Forests and People'
 paperurl: 'https://doi.org/10.1016/j.tfp.2026.101417'
 citation: 'Khanal, N., Chung, W., Hogland, J., Chen, Y., & Susaeta, A. (2026). "Economic impacts of mass timber production using small-diameter wood from fuel reduction and restoration treatments in eastern Oregon." <i>Trees, Forests and People</i>, 101417.'
+figure: "/images/research/oregon-washington-study-area.jpg"
+figure_position: "78% 50%"
+figure_caption: "Study area: forest types across Oregon and Washington, from my 2024 International Mass Timber Conference poster on this work."
 ---
 
 ## Abstract

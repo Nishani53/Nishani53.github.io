@@ -8,6 +8,8 @@ excerpt: 'An opinion article emphasizing the urgent need for a synchronized, cro
 date: 2026-08-28
 venue: 'SaltWire / The Chronicle Herald (Halifax, Nova Scotia).'
 paperurl: 'https://www.saltwire.com/nova-scotia/halifax/opinion-halifax/opinion-insects-dont-respect-borders-so-maine-and-atlantic-canada-should-manage-the-forest-as-a-single-ecosystem'
+image: "/images/back.jpg"
+image_alt: "Rows of conifers along a grassy lane"
 ---
 
 This opinion article examines the rising threat of spruce budworm populations in Maine and Atlantic Canada, arguing that effective pest mitigation requires treating the Acadian forest as a unified ecosystem across international boundaries.

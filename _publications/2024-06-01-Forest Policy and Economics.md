@@ -9,6 +9,8 @@ date: 2024-06-01
 venue: 'Forest Policy and Economics'
 paperurl: 'https://doi.org/10.101016/j.forpol.2024.103203'
 citation: 'Khanal, N., Pokharel, R., Poudel, J., Gc, S., Shannon, E., Huff, E., & Finley, A. (2024). "Analysis of location, feedstock availability, and economic impacts of potential mass timber processing facilities in Michigan." <i>Forest Policy and Economics</i>, 163, 103203.'
+figure: "/images/research/michigan-mass-timber-hotspots.jpg"
+figure_caption: "Where a Michigan mass timber plant could reach the most softwood supply: the darker the blue, the more softwood mills' supply areas overlap (up to 53), centred on the northern Lower Peninsula. An early version of this analysis, from my 2022 ISFRE poster."
 ---
 
 ## Abstract

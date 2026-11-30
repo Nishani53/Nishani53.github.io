@@ -9,6 +9,8 @@ date: 2026-07-27
 venue: 'Journal of Forestry'
 paperurl: 'https://doi.org/10.1007/s44392-026-00107-7'
 citation: 'Khanal, N., Pokharel, R., GC, S., Shannon, E., Poudel, J., & Silver, E. (2026). "Historical Trends of Market Coverage and Competition of Various Wood Products in Michigan." <i>Journal of Forestry</i>.'
+figure: "/images/research/michigan-market-coverage.jpg"
+figure_caption: "Where Michigan mills compete for the same sawlogs and pulpwood. Early results from my 2022 SAF National Convention poster; the paper extends this to 1985–2023."
 ---
 
 ## Abstract

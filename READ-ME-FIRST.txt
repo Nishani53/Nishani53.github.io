@@ -1,0 +1,15 @@
+How to install these website updates
+====================================
+
+1. Copy every file and folder in this zip into your repository, at the same paths
+   (replace the files that already exist).
+
+2. DELETE this one old file from your repository:
+       _posts/2026-09-20-nepals-green-job-revolution.md
+   (it was renamed to _posts/2026-05-20-nepals-green-job-revolution.md; if you
+   keep the old one, the essay will appear twice).
+
+3. Commit. GitHub rebuilds the site in about 2 minutes.
+
+To change a photo later: open the essay or op-ed file and edit the "image:" line.
+To change a research figure: edit the "figure:" and "figure_caption:" lines in the paper's file.

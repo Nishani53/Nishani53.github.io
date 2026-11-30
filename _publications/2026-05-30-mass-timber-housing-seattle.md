@@ -8,6 +8,9 @@ excerpt: 'An opinion article discussing how mass timber can address Seattle’s 
 date: 2026-05-30
 venue: 'The Seattle Times'
 paperurl: 'https://www.seattletimes.com/opinion/mass-timber-is-faster-cleaner-cheaper-way-to-build-housing-in-seattle/'
+image: "/images/mt1.jpg"
+image_alt: "Naresh with his poster at the International Mass Timber Conference in Portland, with mass timber panels behind him"
+image_position: "50% 30%"
 ---
 
 This opinion article explores how mass timber construction offers a faster, lower-carbon alternative for multifamily housing in Seattle while simultaneously creating jobs in rural timber communities and funding vital wildfire risk reduction efforts.

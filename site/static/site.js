@@ -156,12 +156,14 @@
     document.querySelectorAll(".filter").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     const k = b.dataset.filter;
     list.querySelectorAll("[data-kind]").forEach((li) => { li.hidden = Boolean(k) && li.dataset.kind !== k; });
+    document.querySelectorAll("[data-show-with-all]").forEach((el) => { el.hidden = Boolean(k); });
     try { history.replaceState(null, "", k ? "?show=" + k : location.pathname); } catch (e) { /* ignore */ }
   }));
   // links like /writing/?show=oped open with that filter already chosen
   const showKind = new URLSearchParams(location.search).get("show");
   const preset = showKind && document.querySelector(`.filter[data-filter="${CSS.escape(showKind)}"]`);
   if (preset) preset.click();
+  else if (showKind === "contribution") { const also = document.getElementById("also"); if (also) also.scrollIntoView(); }
 
   // photo viewer: gallery links, the home photo strip, and photos inside pages
   const box = document.getElementById("lightbox");

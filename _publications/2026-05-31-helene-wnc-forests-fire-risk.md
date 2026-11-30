@@ -8,6 +8,8 @@ excerpt: 'Op-Ed evaluating how catastrophic windthrow and structural forest dama
 date: 2026-05-31
 venue: 'Asheville Citizen-Times / AOL News'
 paperurl: 'https://www.citizen-times.com/story/opinion/2026/05/31/tropical-storm-helene-still-threatens-western-nc-forests-increase-fire/90276300007/'
+image: "/images/Forestry dialogue 2025/IMG_3637.png"
+image_alt: "Burned forest on steep mountain slopes"
 ---
 
 This Op-Ed addresses the critical, long-term ecological and public safety challenges facing Western North Carolina (WNC) in the wake of catastrophic weather events, focusing on forest vulnerability and wildfire economics.

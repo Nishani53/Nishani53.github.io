@@ -8,6 +8,9 @@ tags:
   - Hydropower
   - Loss and Damage
   - Cross-Border Governance
+image: "/images/BNP/IMG_6593.JPG"
+image_alt: "On a bridge over a wide river in western Nepal"
+image_position: "50% 35%"
 ---
 
 By Thursday morning, the Trishuli corridor was barely recognizable. The flood that tore through northern Nepal on August 26 did not arrive with the usual warning signs of a major monsoon event. The sky was clear. High above the Langtang region, at roughly 5,200 meters, a massive section of glacier and mountain slope collapsed, plunging 1,200 meters and generating a seismic signal equivalent to a magnitude 5.2 earthquake.

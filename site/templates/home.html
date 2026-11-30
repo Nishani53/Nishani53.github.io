@@ -108,19 +108,15 @@
       <p>{{ counts.papers }} peer-reviewed articles, {{ counts.opeds }} op-eds, {{ counts.talks }} conference talks and posters, and two master's theses on how wood, money and policy move through forested regions, with more on the way.</p>
       <a class="eyebrowless" href="/publications/">More about the research</a>
     </div>
-    <div class="themes-list">
+    <div class="themes-grid">
       {% for t in themes %}
-      <article class="theme">
+      {% set n_papers = t["items"]|length %}{% set n_wip = (t.in_progress or [])|length %}
+      <a class="theme-card" href="/publications/#theme-{{ loop.index }}">
         <span class="theme-num">{{ loop.index }}</span>
         <h3>{{ t.title }}</h3>
-        <p>{{ t.text }}</p>
-        {% for p in t["items"] %}
-        <a class="paper" href="{{ p.link if p.kind == 'oped' and p.link else p.url }}"><span class="paper-venue">{{ "Op-ed, " ~ p.outlet if p.kind == "oped" else p.venue }}, {{ p.date.year }}</span><span class="paper-title">{{ p.title }}</span></a>
-        {% endfor %}
-        {% for w in t.in_progress or [] %}
-        <p class="wip"><span class="wip-stage">{{ w.stage }}</span><span class="paper-title">{{ w.title }}</span></p>
-        {% endfor %}
-      </article>
+        <p>{{ t.short }}</p>
+        <span class="theme-meta">{% if n_papers %}{{ n_papers }} published{% endif %}{% if n_papers and n_wip %} · {% endif %}{% if n_wip %}{{ n_wip }} in progress{% endif %}<span aria-hidden="true"> →</span></span>
+      </a>
       {% endfor %}
     </div>
   </div>

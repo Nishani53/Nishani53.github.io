@@ -8,6 +8,8 @@ tags:
   - Monetary Policy
   - Cross-Border Payments
   - Trade Economics
+image: "/images/BNP/IMG_6639.JPG"
+image_alt: "The road at Babai Bridge in western Nepal"
 ---
 
 The 1.6:1 peg to the Indian Rupee (INR) has been the physical cornerstone of Nepal's economic stability for decades. This agreement, which was established in the 1960s and formalized in 1993, has protected trade across our porous border from volatility. However, a silent revolution is taking place in Birgunj's tea shops and at the checkout counters of Kathmandu's busy markets. 

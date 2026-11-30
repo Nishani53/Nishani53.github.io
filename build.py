@@ -131,6 +131,13 @@ def load_collection(folder: str, default_prefix: str) -> list[dict]:
         d["link"] = clean_url(d.get("paperurl") or d.get("link"))
         d["summary"] = (d.get("excerpt") and plain(str(d["excerpt"]), 260)) or plain(d["_body"], 260)
         d["venue"] = re.sub(r"\.$", "", str(d.get("venue") or "").strip())
+        # "image:" = a photo for an essay or op-ed; "figure:" = a chart or map for a paper
+        for key in ("image", "figure"):
+            if d.get(key):
+                d[key] = "/" + str(d[key]).strip().lstrip("/")
+                if not (ROOT / d[key].lstrip("/")).exists():
+                    print(f"  ! {path.name}: {key} not found: {d[key]}")
+                    d[key] = None
         items.append(d)
     return sorted(items, key=lambda x: x["date"], reverse=True)
 
@@ -448,6 +455,8 @@ def main() -> None:
             outlets.append(p)
 
     for theme in site.get("themes", []):
+        # one-line version for the home page cards ("short:" in site.yml overrides it)
+        theme["short"] = theme.get("short") or re.split(r"(?<=[.?!])\s", str(theme.get("text", "")).strip())[0]
         theme["items"] = [p for p in pubs if any(k.lower() in p["title"].lower() for k in theme.get("papers", []))]
 
     # Map points: talks grouped by place + extra places + study places
@@ -532,7 +541,9 @@ def main() -> None:
             kind = kind_label.get(item.get("kind")) or item.get("format") or str(item.get("type") or "")
             where = item.get("outlet") or item.get("venue") or ""
             kicker = " · ".join(x for x in [kind, where, str(item["date"].year)] if x)
-            img = shares.make(OUT / "assets" / "og", slugify(url) or "item", ctx.get("title") or item["title"], kicker)
+            photo = ROOT / item["image"].lstrip("/") if item.get("image") else None
+            img = shares.make(OUT / "assets" / "og", slugify(url) or "item", ctx.get("title") or item["title"], kicker,
+                              photo=photo)
             return {"og_image": img, "og_type": "article", "jsonld": work_jsonld(item, site, url)}
         img = shares.make(OUT / "assets" / "og", slugify(url) or "page", ctx.get("title") or site["title"], "",
                           ctx.get("description") or "", portrait=True)
@@ -544,7 +555,8 @@ def main() -> None:
         if template != "redirect.html":
             ctx = {**page_meta(url, ctx), **ctx}
         dest.write_text(with_base(env.get_template(template).render(page_url=url, **ctx)), encoding="utf-8")
-        pages.append(url)
+        if template != "redirect.html":   # moved-page notes don't belong in the sitemap
+            pages.append(url)
 
     pages: list[str] = []
     game_paper = next((p for p in articles if "mass timber processing facilities in Michigan" in p["title"]), None)
@@ -585,6 +597,11 @@ def main() -> None:
     if people:
         render("people.html", "/people/", title="People",
                description="Mentors and collaborators: the labs and teams I have worked in at Michigan State, Oregon State and the University of Maine.")
+    # old addresses of pages that moved ("redirect_from:" in a file's front matter) keep working
+    for item in pubs + talks + teaching + posts:
+        olds = item.get("redirect_from") or []
+        for old in [olds] if isinstance(olds, str) else olds:
+            render("redirect.html", "/" + str(old).strip("/") + "/", target=item["url"])
     render("404.html", "/404.html", title="Page not found")
 
     # static files
@@ -619,6 +636,38 @@ def main() -> None:
         index += [{"title": p["name"], "url": "/people/", "kind": "Person", "year": "",
                    "text": " ".join([p["name"], p.get("title", ""), p.get("text", "")]).lower()} for p in people["all"]]
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    # Atom feed of new writing (essays, op-eds, papers) at /feed.xml, the same address the old site used
+    def absolute(html_text: str) -> str:
+        return re.sub(r'((?:href|src)=")/(?!/)', lambda m: m.group(1) + site["url"] + BASE + "/", html_text)
+    feed_items = [w for w in writing if w["kind"] in ("essay", "oped", "article")][:30]
+    esc = html.escape
+    entries = []
+    for w in feed_items:
+        link = site["url"] + BASE + encode_path(w["url"])
+        kind = kind_label.get(w["kind"], "")
+        where = w.get("outlet") or w.get("venue") or ""
+        body = ""
+        if w.get("image"):
+            body += f'<p><img src="{site["url"] + BASE + encode_path(w["image"])}" alt="{esc(w.get("image_alt") or "")}"></p>'
+        if w["kind"] == "essay":
+            body += absolute(w["html"])
+        else:
+            body += f"<p>{esc(w['summary'])}</p>"
+            if w.get("link"):
+                body += f'<p><a href="{esc(w["link"])}">Read it in {esc(where or "full")}</a></p>'
+        stamp = w["date"].isoformat() + "T12:00:00Z"
+        entries.append(
+            f"<entry><title>{esc(w['title'].replace('Opinion: ', ''))}</title><link href=\"{esc(link)}\"/>"
+            f"<id>{esc(link)}</id><published>{stamp}</published><updated>{stamp}</updated>"
+            f"<category term=\"{esc(kind)}\"/><summary>{esc(' · '.join(x for x in [kind, where] if x) + ': ' + w['summary'])}</summary>"
+            f"<content type=\"html\">{esc(body)}</content></entry>")
+    updated = (feed_items[0]["date"].isoformat() if feed_items else date.today().isoformat()) + "T12:00:00Z"
+    (OUT / "feed.xml").write_text(
+        '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">'
+        f"<title>{esc(site['name'])}: writing</title><subtitle>Essays, op-eds and papers on forests, markets and Nepal.</subtitle>"
+        f'<link href="{site["url"] + BASE}/feed.xml" rel="self"/><link href="{site["url"] + BASE}/writing/"/>'
+        f"<id>{site['url'] + BASE}/</id><updated>{updated}</updated><author><name>{esc(site['name'])}</name></author>"
+        + "".join(entries) + "</feed>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['url']}{BASE}/sitemap.xml\n")
     urls = "".join(f"<url><loc>{site['url']}{BASE}{encode_path(u)}</loc></url>" for u in pages if u != "/404.html")
     (OUT / "sitemap.xml").write_text(

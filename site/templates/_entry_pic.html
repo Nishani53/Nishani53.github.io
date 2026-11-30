@@ -1,0 +1,3 @@
+{# Small picture beside a Writing / Research list entry: the essay's photo, or the paper's figure. #}
+{% set pic = w.image or w.figure %}
+{% if pic %}<a class="entry-pic{% if not w.image %} is-figure{% endif %}" href="{{ w.url }}" tabindex="-1" aria-hidden="true"><img src="{{ (thumbs.get(pic) or pic)|enc }}" alt="" loading="lazy"{% set pos = w.image_position if w.image else w.figure_position %}{% if pos %} style="object-position: {{ pos }}"{% endif %}></a>{% endif %}

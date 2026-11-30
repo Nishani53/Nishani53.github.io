@@ -8,6 +8,8 @@ excerpt: 'An opinion article exploring how the closure of local lumber mills sta
 date: 2026-07-19
 venue: 'The Oregonian/OregonLive (Portland Oregon)'
 paperurl: 'https://www.oregonlive.com/opinion/2026/07/opinion-when-sawmills-close-wildfire-risk-grows.html'
+image: "/images/Forestry dialogue 2025/1750639007954.jpeg"
+image_alt: "A field visit to a managed pine forest during The Forests Dialogue in the Pacific Northwest"
 ---
 
 This opinion article examines the critical bottleneck in wildfire mitigation caused by the structural collapse of local timber infrastructure, highlighting how mill closures directly leave forest restoration projects stalled and communities vulnerable.

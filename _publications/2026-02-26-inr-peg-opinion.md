@@ -8,6 +8,8 @@ excerpt: 'An analysis of the economic implications of the Nepalese Rupee’s fix
 date: 2026-02-26
 venue: 'The Kathmandu Post'
 paperurl: 'https://kathmandupost.com/columns/2026/02/26/is-the-peg-to-inr-still-a-safe-harbour'
+image: "/images/BNP/IMG_3082.JPG"
+image_alt: "Friends beside a passing train on a fieldwork trip"
 ---
 
 As Nepal prepares to graduate from Least Developed Country (LDC) status in 2026, this article examines the long-standing fixed exchange rate (1.6) between the Nepalese Rupee (NPR) and the Indian Rupee (INR). 

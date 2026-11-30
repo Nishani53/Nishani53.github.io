@@ -8,6 +8,8 @@ excerpt: 'An opinion article discussing Maine’s efforts to prevent another maj
 date: 2026-05-21
 venue: 'Bangor Daily News'
 paperurl: 'https://www.bangordailynews.com/2026/05/21/opinion/opinion-contributor/maine-working-to-avoid-spruce-budworm-outbreak-joam40zk0w/'
+image: "/images/MSU/20220131_132754.jpg"
+image_alt: "Snow on spruce trees in winter"
 ---
 
 This opinion article examines Maine’s proactive efforts to mitigate the risks of another severe spruce budworm outbreak and highlights the ecological and economic importance of forest health management.

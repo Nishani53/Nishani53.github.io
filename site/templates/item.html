@@ -14,6 +14,18 @@
     </p>
     {% if item.link %}<a class="btn" href="{{ item.link }}" target="_blank" rel="noopener">{{ "Read it in " ~ item.outlet if item.outlet else "Read the full paper" }}</a>{% endif %}
   </header>
+  {% if item.image %}
+  <figure class="item-photo wrap">
+    <img src="{{ item.image|enc }}"{% if thumbs.get(item.image) %} srcset="{{ thumbs[item.image]|enc }} 720w, {{ item.image|enc }} 2000w" sizes="(max-width: 1100px) 100vw, 1100px"{% endif %} alt="{{ item.image_alt or '' }}"{% if item.image_position %} style="object-position: {{ item.image_position }}"{% endif %} data-zoom>
+    {% if item.image_caption %}<figcaption>{{ item.image_caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+  {% if item.figure %}
+  <figure class="item-figure wrap narrow">
+    <img src="{{ item.figure|enc }}" alt="{{ item.figure_alt or item.figure_caption or '' }}" loading="lazy" data-zoom>
+    {% if item.figure_caption %}<figcaption>{{ item.figure_caption }} <span class="zoom-hint">Click to enlarge.</span></figcaption>{% endif %}
+  </figure>
+  {% endif %}
   <div class="wrap narrow prose">
     {{ item.html|safe }}
     {% if item.citation %}<p class="citation"><strong>Cite as:</strong> {{ item.citation|striptags }}</p>{% endif %}

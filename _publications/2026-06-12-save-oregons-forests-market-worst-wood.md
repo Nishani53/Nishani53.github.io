@@ -8,6 +8,8 @@ excerpt: 'A guest column discussing how creating markets for small-diameter, low
 date: 2026-06-12
 venue: 'The Bulletin (Bend Oregon)'
 paperurl: 'https://bendbulletin.com/2026/06/12/guest-column-to-save-oregons-forests-market-our-worst-wood/'
+image: "/images/Forestry dialogue 2025/1.JPG"
+image_alt: "Field dialogue participants on a forested ridge in the Pacific Northwest, with a snow-capped peak behind"
 ---
 
 Every summer in Central Oregon comes with the same uneasy routine: checking smoke forecasts, watching evacuation maps, and hoping the next lightning storm does not spark another disaster. This guest column explores how transforming small-diameter restoration bi-products into viable wood products can alleviate the heavy financial burden of wildfire mitigation.

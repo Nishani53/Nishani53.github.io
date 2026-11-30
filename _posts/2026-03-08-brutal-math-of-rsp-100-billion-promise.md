@@ -7,6 +7,9 @@ tags:
   - Macroeconomic Policy
   - Nepal Policy
   - Economic Growth
+image: "/images/Volume table/received_192559805138210.jpeg"
+image_alt: "The midpoint marker of Nepal's East–West Highway in Nawalparasi"
+image_position: "50% 60%"
 ---
 
 The dust has settled, and the results of the general elections held on the 5th of March are out. And the message from the Nepali voter is clear: the era of the old guard is over. Not only has the Rastriya Swatantra Party (RSP) won, but it has also been given a mandate for a revolutionary shift in the Nepali economy. Balen Shah has defeated the old guard by a record margin, and the "Gen Z uprising" that started on the streets has finally reached the corridors of Singha Durbar.

@@ -74,22 +74,41 @@ class ShareImages:
         img.paste(rings, (0, 0), rings)
         return img
 
-    def make(self, out_dir: Path, key: str, title: str, kicker: str = "", sub: str = "", portrait: bool = False) -> str | None:
-        """Draw (or reuse) the share image for one page. Returns its file name, or None."""
+    def make(self, out_dir: Path, key: str, title: str, kicker: str = "", sub: str = "", portrait: bool = False,
+             photo: Path | None = None) -> str | None:
+        """Draw (or reuse) the share image for one page. Returns its file name, or None.
+
+        With a photo (an essay's or op-ed's "image:"), the photo fills the background, darkened so the
+        title stays readable, and the picture is saved as JPEG (smaller than PNG for photos)."""
         if not self.ok:
             return None
+        photo = photo if photo and photo.exists() else None
         sig = hashlib.sha1("|".join([VERSION, title, kicker, sub, str(portrait), self.footer,
-                                     str(self.portrait and self.portrait.stat().st_mtime)]).encode()).hexdigest()[:10]
-        name = f"{key}-{sig}.png"
+                                     str(self.portrait and self.portrait.stat().st_mtime),
+                                     str(photo), str(photo and photo.stat().st_mtime)]).encode()).hexdigest()[:10]
+        name = f"{key}-{sig}.{'jpg' if photo else 'png'}"
         cached = self.cache / name
         if not cached.exists():
-            self._draw(title, kicker, sub, portrait and self.portrait is not None).save(cached, optimize=True)
+            img = self._draw(title, kicker, sub, portrait and self.portrait is not None and not photo, photo)
+            if photo:
+                img.save(cached, "JPEG", quality=86, optimize=True, progressive=True)
+            else:
+                img.save(cached, optimize=True)
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / name).write_bytes(cached.read_bytes())
         return name
 
-    def _draw(self, title: str, kicker: str, sub: str, portrait: bool) -> Image.Image:
-        img = self._background()
+    def _photo_background(self, photo: Path) -> Image.Image:
+        with Image.open(photo) as im:
+            im = ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (W, H), centering=(0.5, 0.45))
+        # dark forest-green wash, strongest on the left where the title sits
+        shade = Image.new("RGB", (W, H), (8, 23, 15))
+        ramp = Image.linear_gradient("L").rotate(-90, expand=True).resize((W, H))  # 255 on the left -> 0 on the right
+        mask = ramp.point(lambda v: int(120 + v * 0.47))                           # 120..240 of 255
+        return Image.composite(shade, im, mask)
+
+    def _draw(self, title: str, kicker: str, sub: str, portrait: bool, photo: Path | None = None) -> Image.Image:
+        img = self._photo_background(photo) if photo else self._background()
         d = ImageDraw.Draw(img)
         text_w = (W - PAD * 2) - (340 if portrait else 0)
 
