@@ -209,6 +209,26 @@ def load_cv() -> list[dict]:
 RASTER = {".jpg", ".jpeg", ".png", ".webp"}
 
 
+def small_portrait(path: str) -> str:
+    """The home-page portrait at the size it is shown (sharp on high-resolution screens), as WebP."""
+    from PIL import Image, ImageOps
+    src = ROOT / path.lstrip("/")
+    if not path or not src.exists():
+        return ""
+    rel = "/images/_thumbs/portrait-1040.webp"
+    dest = OUT / rel.lstrip("/")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with Image.open(src) as im:
+            im = ImageOps.exif_transpose(im).convert("RGB")
+            im.thumbnail((1040, 1300))
+            im.save(dest, "WEBP", quality=74, method=6)
+        return rel
+    except Exception as exc:  # noqa: BLE001 - fall back to the original photo
+        print(f"  ! portrait: {exc}")
+        return ""
+
+
 def optimize_images() -> dict[str, str]:
     """Copy images/ to _site/images/, shrinking photos. Returns {path: thumb_path}."""
     from PIL import Image, ImageOps
@@ -505,12 +525,14 @@ def main() -> None:
                     continue
                 a["items"].append({"full": encode_path(ph), "thumb": encode_path(thumbs[ph])})
                 photo_count += 1
+    album_of = {ph: a["title"].replace(" - ", ", ") for g in gallery["groups"] for a in g["albums"] for ph in a["photos"]}
     strip = []
     for want in ["/images/Forestry dialogue 2025/3.JPG", "/images/IUFRO3.JPG", "/images/BNP/IMG_2385.JPG",
                  "/images/mt1.jpg", "/images/Forestry dialogue 2025/1.JPG", "/images/IUFRO6.jpg",
                  "/images/BNP/IMG_1312.JPG", "/images/cali1.jpg", "/images/BNP/IMG_3081.JPG"]:
         if want in thumbs:
-            strip.append({"full": encode_path(want), "thumb": encode_path(thumbs[want])})
+            strip.append({"full": encode_path(want), "thumb": encode_path(thumbs[want]), "cap": album_of.get(want, "")})
+    portrait_small = small_portrait(site.get("portrait", ""))
 
     news = build_news(pubs, posts, talks)
     awards = load_awards()
@@ -561,7 +583,7 @@ def main() -> None:
     pages: list[str] = []
     game_paper = next((p for p in articles if "mass timber processing facilities in Michigan" in p["title"]), None)
     render("home.html", "/", outlets=outlets, themes=site.get("themes", []), articles=articles, game_paper=game_paper,
-           map_points=json.dumps(map_points), map_route=json.dumps(route, ensure_ascii=False), strip=strip, latest=news[:3], counts=dict(papers=len(articles), opeds=len(opeds), talks=len(talks), countries=3, newspapers=len(outlets), awards=len(awards), citations=total_citations, universities=4), latest_writing=writing[:4])
+           map_points=json.dumps(map_points), map_route=json.dumps(route, ensure_ascii=False), strip=strip, portrait_small=portrait_small, latest=news[:3], counts=dict(papers=len(articles), opeds=len(opeds), talks=len(talks), countries=3, newspapers=len(outlets), awards=len(awards), citations=total_citations, universities=4), latest_writing=writing[:4])
     render("research.html", "/publications/", title="Research", pubs=pubs, total_citations=total_citations,
            description="Where wood can be processed, who competes for it, how mill closures and forest rules change harvests and prices, and what insect outbreaks put at risk.", themes=site.get("themes", []), articles=articles)
     render("writing.html", "/writing/", title="Writing", writing=writing,
