@@ -24,7 +24,7 @@
 <section class="band">
   <div class="wrap intro">
     <figure class="portrait">
-      <img src="{{ site.portrait|enc }}" alt="Naresh Khanal" width="520" height="650">
+      <img src="{{ (portrait_small or site.portrait)|enc }}" alt="Naresh Khanal" width="520" height="650">
       <figcaption class="tag">Forester, Nepal-trained</figcaption>
       <span class="tag tag2" aria-hidden="true">Economist, US-tested</span>
     </figure>
@@ -135,10 +135,10 @@
 <section class="band tint journey" aria-labelledby="journey-h">
   <div class="wrap">
     <h2 id="journey-h" class="big-h">The road so far</h2>
-    <ol>
+    <ol style="--n: {{ site.journey|length }}">
       {% for j in site.journey %}
-      <li>
-        <span class="j-year">{{ j.year }}</span>
+      <li{% if loop.last %} class="is-now"{% endif %}>
+        <span class="j-year">{{ j.year }}{% if loop.last %} <em class="j-now">now</em>{% endif %}</span>
         <span class="j-place">{{ j.place }}</span>
         <p>{{ j.text }}</p>
       </li>
@@ -150,11 +150,15 @@
 <section class="band" aria-labelledby="strip-h">
   <div class="wrap strip-head">
     <h2 id="strip-h">From the field</h2>
-    <a href="/photographs/">Open the gallery</a>
+    <div class="strip-nav">
+      <button type="button" class="strip-btn" data-strip="-1" aria-label="Previous photos"><span aria-hidden="true">←</span></button>
+      <button type="button" class="strip-btn" data-strip="1" aria-label="More photos"><span aria-hidden="true">→</span></button>
+      <a href="/photographs/">Open the gallery</a>
+    </div>
   </div>
   <div class="strip-track" tabindex="0" aria-label="Photos, scroll sideways">
     {% for ph in strip %}
-    <a href="{{ ph.full }}" class="strip-item" data-zoom-group="strip"><img src="{{ ph.thumb }}" alt="" loading="lazy"></a>
+    <a href="{{ ph.full }}" class="strip-item" data-zoom-group="strip"><img src="{{ ph.thumb }}" alt="{{ ph.cap }}" loading="lazy">{% if ph.cap %}<span class="strip-cap">{{ ph.cap }}</span>{% endif %}</a>
     {% endfor %}
   </div>
 </section>

@@ -165,6 +165,25 @@
   if (preset) preset.click();
   else if (showKind === "contribution") { const also = document.getElementById("also"); if (also) also.scrollIntoView(); }
 
+  // home photo strip: arrow buttons scroll it sideways
+  const track = document.querySelector(".strip-track");
+  const btns = [...document.querySelectorAll(".strip-btn")];
+  if (track && btns.length) {
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth - 4;
+      btns.forEach((b) => { b.disabled = b.dataset.strip === "-1" ? track.scrollLeft <= 4 : track.scrollLeft >= max; });
+    };
+    btns.forEach((b) => b.addEventListener("click", () => {
+      track.scrollBy({ left: Number(b.dataset.strip) * track.clientWidth * 0.8, behavior: "smooth" });
+    }));
+    track.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    // photos load lazily, so the strip grows as they arrive: check again each time
+    track.querySelectorAll("img").forEach((im) => im.addEventListener("load", sync));
+    if ("ResizeObserver" in window) { const ro = new ResizeObserver(sync); track.querySelectorAll(".strip-item").forEach((it) => ro.observe(it)); }
+    sync();
+  }
+
   // photo viewer: gallery links, the home photo strip, and photos inside pages
   const box = document.getElementById("lightbox");
   if (!box) return;
