@@ -1,4 +1,4 @@
-// Visitor counter for nishani53.github.io
+// Visitor counter for nareshkhanal.com.np (formerly nishani53.github.io)
 // Runs on Cloudflare Workers (free plan) with a D1 database bound as "DB".
 //
 // What it stores for each visit: the UTC date and time, and the approximate
@@ -12,8 +12,8 @@
 //   GET  /stats?start=&end=        everything for the visitors page (dates YYYY-MM-DD, UTC, optional)
 
 const ALLOWED_ORIGINS = [
-  "https://khanalnaresh.com.np",
-  "https://www.khanalnaresh.com.np",
+  "https://nareshkhanal.com.np",
+  "https://www.nareshkhanal.com.np",
   "https://nishani53.github.io",
   "http://localhost:8000",
   "http://127.0.0.1:8000",

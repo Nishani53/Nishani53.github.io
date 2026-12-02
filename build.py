@@ -610,7 +610,7 @@ def main() -> None:
         shutil.copytree(ROOT / "files", OUT / "files")
     for extra in ROOT.glob("google*.html"):
         shutil.copy2(extra, OUT / extra.name)
-    # .well-known/atproto-did proves to Bluesky that @nishani53.github.io is this account.
+    # .well-known/atproto-did proves to Bluesky that @nareshkhanal.com.np is this account.
     # Without it on the live site, Bluesky marks the handle invalid and the Bluesky page breaks.
     if (ROOT / ".well-known").exists():
         shutil.copytree(ROOT / ".well-known", OUT / ".well-known")

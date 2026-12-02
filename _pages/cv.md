@@ -78,7 +78,7 @@ Teaching
 
 Service and Outreach
 ======
-* **2026–present: Creator and maintainer, [Grad Assistantships USA](https://nishani53.github.io/grad-assistantships-usa/)**, a free website that lists funded MS and PhD positions in forestry, agriculture and natural resources across the United States and Canada, updated every morning.
+* **2026–present: Creator and maintainer, [Grad Assistantships USA](https://nareshkhanal.com.np/grad-assistantships-usa/)**, a free website that lists funded MS and PhD positions in forestry, agriculture and natural resources across the United States and Canada, updated every morning.
 
 PROFESSIONAL AFFILIATIONS
 ======

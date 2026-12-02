@@ -1,8 +1,8 @@
 # Settings for the new site design (used by build.py).
 name: Naresh Khanal
 title: Naresh Khanal | Forest Economist
-# The site's main address. After switching to your own domain, change this to https://khanalnaresh.com.np
-url: https://nishani53.github.io
+# The site's main address (your own domain; nishani53.github.io redirects here).
+url: https://nareshkhanal.com.np
 description: Forest economist studying how wood moves from forests to mills and markets, and how mills, policy and forest disturbance shape harvests, prices and rural economies.
 tagline: Forest economist. I study how mills, markets, policy and disturbance shape what happens in working forests.
 email: khanal.nishani53@gmail.com
@@ -14,13 +14,13 @@ links:
   - {label: ResearchGate, url: "https://www.researchgate.net/profile/Naresh-Khanal"}
   - {label: LinkedIn, url: "https://www.linkedin.com/in/nishani53"}
   - {label: GitHub, url: "https://github.com/Nishani53"}
-  - {label: Bluesky, url: "https://bsky.app/profile/nishani53.github.io"}
+  - {label: Bluesky, url: "https://bsky.app/profile/nareshkhanal.com.np"}
 # Visitor counter (globe on the home page + /visitors/ page).
 # Paste the address of your Cloudflare Worker here, e.g. https://visitors.yourname.workers.dev
 # Leave it empty ("") to switch the counter, the globe and the visitors page off.
 visitors_api: "https://visitors.khanal-nishani53.workers.dev"
 # Bluesky handle for the "Bluesky" page (/bluesky/). Leave it empty ("") to hide that page.
-bluesky: nishani53.github.io
+bluesky: nareshkhanal.com.np
 # Main menu. Items with "children" open a dropdown; "note" is the small line under each choice.
 # "needs: visitors_api" or "needs: bluesky" hides a choice while that setting above is empty.
 nav:

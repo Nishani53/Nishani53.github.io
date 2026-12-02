@@ -40,7 +40,7 @@ Numbers refresh about every 10 minutes. To stop counting your own visits, tick
 - Every page gets its own preview picture for LinkedIn, Bluesky and email, drawn automatically.
 
 ## Your own domain
-`url:` in `_data/site.yml` is the site's main address. Change it to `https://khanalnaresh.com.np`
+`url:` in `_data/site.yml` is the site's main address. Change it to `https://nareshkhanal.com.np`
 once that domain is connected (Settings → Pages → Custom domain).
 
 ## Going back to the old design
