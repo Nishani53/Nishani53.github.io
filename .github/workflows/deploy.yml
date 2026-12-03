@@ -20,27 +20,28 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
       - name: Remember shrunk photos between runs (much faster builds)
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: .cache/images
           key: images-${{ hashFiles('images/**') }}
           restore-keys: images-
       - run: pip install -r requirements.txt
       - id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Build the site
         run: python build.py
         env:
           SITE_BASE: ${{ steps.pages.outputs.base_path }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          include-hidden-files: true   # keeps .well-known/ (the Bluesky handle check)
 
   deploy:
     needs: build
@@ -50,4 +51,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+
+  # GitHub switches off scheduled runs in repositories with no activity for 60 days.
+  # Re-enabling the workflow every week restarts that count, so the weekly refresh never stops.
+  keepalive:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Keep the weekly schedule switched on
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow enable deploy.yml
