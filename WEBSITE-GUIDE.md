@@ -40,8 +40,20 @@ Numbers refresh about every 10 minutes. To stop counting your own visits, tick
 - Every page gets its own preview picture for LinkedIn, Bluesky and email, drawn automatically.
 
 ## Your own domain
-`url:` in `_data/site.yml` is the site's main address. Change it to `https://nareshkhanal.com.np`
-once that domain is connected (Settings → Pages → Custom domain).
+The site lives at **https://nareshkhanal.com.np** (Settings → Pages → Custom domain; DNS at Cloudflare).
+`url:` in `_data/site.yml` is that address. Old `nishani53.github.io` links redirect automatically
+as long as the custom domain stays set. The `.np` registry sometimes asks owners to re-verify:
+answer those emails quickly, or the domain can be suspended.
+
+## Built to run unattended (checked December 2026)
+- The site rebuilds when you upload files and once a week by itself (Mondays), which refreshes
+  citation counts and the © year. If OpenAlex can't be reached, the last numbers are kept.
+- GitHub switches off scheduled runs after 60 days without activity; the `keepalive` job in
+  `deploy.yml` re-enables the workflow on every run, so the weekly rebuild never stops.
+- `requirements.txt` caps each library below its next major version, and the workflow uses
+  current GitHub actions (checkout v6, Pages v5/v6). `include-hidden-files: true` keeps the
+  `.well-known/` folder, which Bluesky needs for the @nareshkhanal.com.np handle.
+- Tested: the site builds the same way when the date is set to 2027, 2028 and 2029.
 
 ## Going back to the old design
 Settings → Pages → Source: "Deploy from a branch". The old Jekyll files are still in the repository.
