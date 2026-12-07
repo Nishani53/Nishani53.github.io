@@ -10,6 +10,7 @@ Portland, Oregon: [45.515, -122.679]
 Corvallis, Oregon: [44.565, -123.262]
 Stockholm, Sweden: [59.329, 18.069]
 Portland, Maine: [43.661, -70.255]
+Burlington, Vermont: [44.476, -73.212]
 # Places that are not talks (fieldwork, study) - shown with their own label.
 extra:
   - {name: "Pokhara, Nepal", latlng: [28.210, 83.986], kind: Study, text: "BSc in Forestry, Institute of Forestry"}

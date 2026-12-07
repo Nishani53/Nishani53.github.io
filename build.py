@@ -494,7 +494,7 @@ def main() -> None:
         loc = str(t.get("location") or "")
         if loc in places:
             pt = points.setdefault(loc, {"name": loc, "latlng": places[loc], "kind": "Talk", "items": []})
-            pt["items"].append({"title": re.sub(r"^(Oral|Poster) Presentation:\s*", "", t["title"]),
+            pt["items"].append({"title": re.sub(r"^((Oral|Poster) Presentation|Co-authored Talk):\s*", "", t["title"]),
                                 "url": t["url"], "year": t["date"].year, "venue": t["venue"]})
     route = []
     for stop in places.get("route", []):
@@ -515,8 +515,10 @@ def main() -> None:
     map_points = list(points.values())
 
     for t in talks:
-        t["short_title"] = re.sub(r"^(Oral|Poster) Presentation:\s*", "", t["title"])
-        t["format"] = "Poster" if "Poster" in str(t.get("type")) else "Talk"
+        t["short_title"] = re.sub(r"^((Oral|Poster) Presentation|Co-authored Talk):\s*", "", t["title"])
+        # "Co-authored Presentation": a talk given by a co-author (shown as such, not counted as my own talks)
+        t["coauthored"] = "Co-authored" in str(t.get("type"))
+        t["format"] = "Co-authored talk" if t["coauthored"] else "Poster" if "Poster" in str(t.get("type")) else "Talk"
     talk_years = {}
     for t in talks:
         talk_years.setdefault(t["date"].year, []).append(t)
@@ -592,7 +594,7 @@ def main() -> None:
     pages: list[str] = []
     game_paper = next((p for p in articles if "mass timber processing facilities in Michigan" in p["title"]), None)
     render("home.html", "/", outlets=outlets, themes=site.get("themes", []), articles=articles, game_paper=game_paper,
-           map_points=json.dumps(map_points), map_route=json.dumps(route, ensure_ascii=False), strip=strip, portrait_small=portrait_small, latest=news[:3], counts=dict(papers=len(articles), opeds=len(opeds), talks=len(talks), countries=3, newspapers=len(outlets), awards=len(awards), citations=total_citations, universities=4), latest_writing=writing[:4])
+           map_points=json.dumps(map_points), map_route=json.dumps(route, ensure_ascii=False), strip=strip, portrait_small=portrait_small, latest=news[:3], counts=dict(papers=len(articles), opeds=len(opeds), talks=len([t for t in talks if not t['coauthored']]), countries=3, newspapers=len(outlets), awards=len(awards), citations=total_citations, universities=4), latest_writing=writing[:4])
     render("research.html", "/publications/", title="Research", pubs=pubs, total_citations=total_citations,
            description="Where wood can be processed, who competes for it, how mill closures and forest rules change harvests and prices, and what insect outbreaks put at risk.", themes=site.get("themes", []), articles=articles)
     for theme in site.get("themes", []):
@@ -603,7 +605,7 @@ def main() -> None:
            description="Peer-reviewed research, theses, op-eds in newspapers across the US, Canada and Nepal, and essays on Nepal's economy and climate.", outlets=outlets)
     render("redirect.html", "/year-archive/", target="/writing/")
     render("talks.html", "/talks/", title="Talks", talk_years=talk_years,
-           description=f"{len(talks)} talks and posters at ISFRE, the Society of American Foresters, IUFRO and other meetings.", talks=talks, map_points=json.dumps(map_points))
+           description=f"{len([t for t in talks if not t['coauthored']])} talks and posters at ISFRE, the Society of American Foresters, IUFRO and other meetings.", talks=talks, map_points=json.dumps(map_points))
     render("teaching.html", "/teaching/", title="Teaching", teaching=teaching,
            description="Teaching assistant for graduate and undergraduate courses in forest economics and operations.")
     render("gallery.html", "/photographs/", title="Gallery", gallery=gallery, photo_count=photo_count,
