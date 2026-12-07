@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{# One research topic: its papers, op-eds and talks together (themes with a slug in _data/site.yml) #}
+{% block content %}
+<section class="page-head wrap">
+  <a class="back" href="/publications/">Research</a>
+  <h1>{{ theme.page_title or theme.title }}</h1>
+  <p class="lede">{{ theme.text }}</p>
+</section>
+<section class="wrap">
+  {% if theme.topic.articles %}
+  <h2 class="big-h">Research</h2>
+  <ol class="entries">
+    {% for p in theme.topic.articles %}
+    <li class="entry">
+      <span class="entry-year">{{ p.date.year }}</span>
+      <div class="entry-main">
+        <a class="entry-title" href="{{ p.url }}">{{ p.title }}</a>
+        <span class="entry-venue">{{ p.venue }}</span>{% include "_cited.html" %}
+        <p class="entry-sum">{{ p.summary }}</p>
+      </div>
+      {% if p.link %}<a class="entry-out" href="{{ p.link }}" target="_blank" rel="noopener">Read {{ "thesis" if p.kind == "thesis" else "paper" }}</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+
+  {% if theme.in_progress %}
+  <h2 class="big-h">Work in progress</h2>
+  <div class="topic-wip">
+  {% for w in theme.in_progress %}
+  <p class="wip"><span class="wip-stage">{{ w.stage }}</span><span class="paper-title">{{ w.title }}</span></p>
+  {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if theme.topic.opeds %}
+  <h2 class="big-h">Op-eds</h2>
+  <ol class="entries">
+    {% for p in theme.topic.opeds %}
+    <li class="entry">
+      <span class="entry-year">{{ p.date.year }}</span>
+      <div class="entry-main">
+        <a class="entry-title" href="{{ p.url }}">{{ p.title }}</a>
+        <span class="entry-venue">{{ p.outlet }}, {{ p.date|nice }}</span>
+        <p class="entry-sum">{{ p.summary }}</p>
+      </div>
+      {% if p.link %}<a class="entry-out" href="{{ p.link }}" target="_blank" rel="noopener">Read in {{ p.outlet }}</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+
+  {% if theme.topic.talks %}
+  <h2 class="big-h">Talks and posters</h2>
+  <ol class="entries">
+    {% for t in theme.topic.talks %}
+    <li class="entry">
+      <span class="entry-year">{{ t.date.year }}</span>
+      <div class="entry-main">
+        <a class="entry-title" href="{{ t.url }}">{{ t.short_title }}</a>
+        <span class="entry-venue">{{ t.format }} · {{ t.venue }}{% if t.location %}, {{ t.location }}{% endif %}</span>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+
+  <p class="hero-actions"><a class="btn ghost" href="/publications/">All research topics</a><a class="btn ghost" href="/writing/">All writing</a></p>
+</section>
+{% endblock %}

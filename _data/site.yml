@@ -19,6 +19,10 @@ links:
 # Paste the address of your Cloudflare Worker here, e.g. https://visitors.yourname.workers.dev
 # Leave it empty ("") to switch the counter, the globe and the visitors page off.
 visitors_api: "https://visitors.khanal-nishani53.workers.dev"
+# Sitemaps of the assistantship trackers, listed in robots.txt so Google finds every position page.
+extra_sitemaps:
+  - https://nareshkhanal.com.np/grad-assistantships-usa/sitemap.xml
+  - https://nareshkhanal.com.np/engineering-assistantships-usa/sitemap.xml
 # Bluesky handle for the "Bluesky" page (/bluesky/). Leave it empty ("") to hide that page.
 bluesky: nareshkhanal.com.np
 # Main menu. Items with "children" open a dropdown; "note" is the small line under each choice.
@@ -50,11 +54,19 @@ nav:
 
 # Research themes shown on the home page. "papers" match words in publication titles.
 # "in_progress" lists unpublished work: keep it to a working title and a stage, no results.
+# Each theme with a slug also gets its own topic page at /research/<slug>/ (needs at least 2 matching items).
+# match: words looked for in the titles of papers, theses, op-eds and talks.
 themes:
   - title: Mass timber and the bioeconomy
+    slug: mass-timber
+    page_title: "Mass timber economics: where to build plants, wood supply and local economic impact"
+    match: [mass timber, small-diameter, small diameter, worst wood]
     text: Where should mass timber plants be built, can the forest supply them, and what do they add to local economies? I combine feedstock maps, facility-location models and IMPLAN input-output analysis for Michigan and the Pacific Northwest, including how restoration thinnings could feed them.
     papers: [mass timber processing facilities in Michigan, small-diameter wood, Market our Worst Woods]
   - title: Mills, markets and prices
+    slug: sawmills-timber-markets
+    page_title: "Sawmill closures, timber markets and stumpage prices"
+    match: [market coverage, market reach, sawmill]
     text: How far does a mill reach for its wood, who competes for the same logs, and what happens to nearby harvests and stumpage prices when a mill closes or opens? I work with four decades of Michigan mill, harvest and timber sale data.
     papers: [Historical Trends of Market Coverage, When Sawmills Close]
     in_progress:
@@ -66,6 +78,9 @@ themes:
     in_progress:
       - {title: "Oregon's Private Forest Accord and streamside harvest", stage: "Manuscript in preparation"}
   - title: Forest health and wood supply
+    slug: spruce-budworm
+    page_title: "Spruce budworm economics and wood supply in Maine"
+    match: [spruce budworm, budworm, insects don]
     short: Spruce budworm is building again in northern Maine. What does an outbreak put at risk for the mills that depend on spruce-fir wood?
     text: Spruce budworm is building again in northern Maine. I study what an outbreak puts at risk for the mills that depend on spruce-fir wood, and when spraying or early salvage pays for itself.
     papers: []

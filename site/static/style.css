@@ -800,3 +800,7 @@ body.lb-open, body.pal-open { overflow: hidden; }
 .opps-num { font: 700 clamp(3.4rem, 7vw, 5.4rem)/1 var(--display); color: #fff; font-variant-numeric: tabular-nums; }
 .opps-label { margin-top: 6px; color: rgba(238, 244, 236, .8); font-size: 1rem; }
 @media (max-width: 760px) { .opps-card { flex-direction: column-reverse; align-items: flex-start; gap: 18px; } .opps-stat { align-items: flex-start; text-align: left; } }
+/* "Everything on this topic" link on the research cards (topic pages: site/templates/topic.html) */
+.topic-more { display: inline-block; margin-top: 14px; font-family: var(--display); font-weight: 600; color: var(--forest); text-decoration: none; }
+.topic-more:hover { text-decoration: underline; }
+.topic-wip { margin-bottom: 3rem; }

@@ -478,6 +478,15 @@ def main() -> None:
         # one-line version for the home page cards ("short:" in site.yml overrides it)
         theme["short"] = theme.get("short") or re.split(r"(?<=[.?!])\s", str(theme.get("text", "")).strip())[0]
         theme["items"] = [p for p in pubs if any(k.lower() in p["title"].lower() for k in theme.get("papers", []))]
+        words = [w.lower() for w in theme.get("match", [])]
+        hit = lambda x: any(w in x["title"].lower() for w in words)
+        theme["topic"] = {
+            "articles": [p for p in pubs if p["kind"] in ("article", "thesis") and hit(p)],
+            "opeds": sorted([p for p in pubs if p["kind"] == "oped" and hit(p)], key=lambda x: x["date"], reverse=True),
+            "talks": sorted([t for t in talks if hit(t)], key=lambda x: x["date"], reverse=True),
+        }
+        has_page = theme.get("slug") and sum(len(v) for v in theme["topic"].values()) >= 2
+        theme["page"] = f"/research/{theme['slug']}/" if has_page else ""
 
     # Map points: talks grouped by place + extra places + study places
     points = {}
@@ -586,6 +595,10 @@ def main() -> None:
            map_points=json.dumps(map_points), map_route=json.dumps(route, ensure_ascii=False), strip=strip, portrait_small=portrait_small, latest=news[:3], counts=dict(papers=len(articles), opeds=len(opeds), talks=len(talks), countries=3, newspapers=len(outlets), awards=len(awards), citations=total_citations, universities=4), latest_writing=writing[:4])
     render("research.html", "/publications/", title="Research", pubs=pubs, total_citations=total_citations,
            description="Where wood can be processed, who competes for it, how mill closures and forest rules change harvests and prices, and what insect outbreaks put at risk.", themes=site.get("themes", []), articles=articles)
+    for theme in site.get("themes", []):
+        if theme["page"]:
+            render("topic.html", theme["page"], title=theme.get("page_title") or theme["title"], theme=theme,
+                   description=theme.get("short") or theme["text"][:200])
     render("writing.html", "/writing/", title="Writing", writing=writing,
            description="Peer-reviewed research, theses, op-eds in newspapers across the US, Canada and Nepal, and essays on Nepal's economy and climate.", outlets=outlets)
     render("redirect.html", "/year-archive/", target="/writing/")
@@ -653,6 +666,7 @@ def main() -> None:
               + ([("Visitors around the world", "/visitors/")] if site.get("visitors_api") else [])
               + ([("People: mentors and collaborators", "/people/")] if people else [])
               + ([("Bluesky posts", "/bluesky/")] if site.get("bluesky") else [])
+              + [(t.get("page_title") or t["title"], t["page"]) for t in site.get("themes", []) if t.get("page")]
               + [("News and media", "/news/")] + ([("Awards, grants and fellowships", "/awards/")] if awards else [])]
     if people:
         index += [{"title": p["name"], "url": "/people/", "kind": "Person", "year": "",
@@ -690,7 +704,8 @@ def main() -> None:
         f'<link href="{site["url"] + BASE}/feed.xml" rel="self"/><link href="{site["url"] + BASE}/writing/"/>'
         f"<id>{site['url'] + BASE}/</id><updated>{updated}</updated><author><name>{esc(site['name'])}</name></author>"
         + "".join(entries) + "</feed>\n", encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['url']}{BASE}/sitemap.xml\n")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['url']}{BASE}/sitemap.xml\n"
+                                    + "".join(f"Sitemap: {u}\n" for u in site.get("extra_sitemaps") or []))
     urls = "".join(f"<url><loc>{site['url']}{BASE}{encode_path(u)}</loc></url>" for u in pages if u != "/404.html")
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
