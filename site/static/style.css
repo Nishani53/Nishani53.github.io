@@ -804,3 +804,15 @@ body.lb-open, body.pal-open { overflow: hidden; }
 .topic-more { display: inline-block; margin-top: 14px; font-family: var(--display); font-weight: 600; color: var(--forest); text-decoration: none; }
 .topic-more:hover { text-decoration: underline; }
 .topic-wip { margin-bottom: 3rem; }
+
+/* Weekly email sign-up (Buttondown), just above the footer on every page */
+.foot-nl { background: var(--paper-2); border-top: 1px solid var(--rule); padding: 40px 0; }
+.foot-nl-inner { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+.foot-nl-inner > div { flex: 1 1 360px; }
+.foot-nl-title { font-family: var(--display); font-weight: 600; font-size: 1.35rem; margin: 0 0 6px; color: var(--ink); }
+.foot-nl-line { margin: 0; color: var(--ink-soft); max-width: 40em; }
+.nl-form { display: flex; flex-wrap: wrap; gap: 10px; flex: 1 1 320px; max-width: 460px; }
+.nl-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.nl-form input[type=email] { flex: 1 1 200px; font: inherit; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 10px; background: #fff; }
+.nl-form button { font: inherit; font-weight: 600; padding: 12px 20px; border: 0; border-radius: 10px; cursor: pointer; background: var(--forest); color: #fff; }
+.nl-form button:hover { background: var(--forest-deep); }
