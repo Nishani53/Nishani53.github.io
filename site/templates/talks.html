@@ -2,7 +2,7 @@
 {% block content %}
 <section class="page-head wrap">
   <h1>Talks</h1>
-  <p class="lede">{{ talks|length }} talks and posters at meetings of the International Society of Forest Resource Economics, the Society of American Foresters, IUFRO and others.</p>
+  <p class="lede">{{ talks|rejectattr("coauthored")|list|length }} talks and posters at meetings of the International Society of Forest Resource Economics, the Society of American Foresters, IUFRO and others.</p>
 </section>
 <div class="wrap" style="margin-bottom:56px">{% include "atlas.html" %}</div>
 <section class="wrap">
