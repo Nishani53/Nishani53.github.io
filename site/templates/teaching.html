@@ -3,8 +3,28 @@
 <section class="page-head wrap">
   <h1>Teaching</h1>
   <p class="lede">Teaching assistant for graduate and undergraduate courses in forest economics and operations.</p>
+  <div class="teach-nav" role="navigation" aria-label="On this page">
+    <a class="filter" href="#courses">Courses</a>
+    <a class="filter" href="#game">Classroom game</a>
+    <a class="filter" href="#videos" id="videos-link" hidden>Short videos</a>
+  </div>
 </section>
-<section class="wrap game-band" aria-labelledby="game-h">
+<section class="wrap teach-part" id="courses" aria-labelledby="courses-h">
+  <h2 id="courses-h">Courses</h2>
+  <ol class="entries">
+    {% for t in teaching %}
+    <li class="entry">
+      <span class="entry-year">{{ t.date.year }}</span>
+      <div class="entry-main">
+        <span class="entry-kind">{{ t.type }}, {{ t.location }}</span>
+        <a class="entry-title" href="{{ t.url }}">{{ t.title }}</a>
+        <span class="entry-venue">{{ t.venue }}</span>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+<section class="wrap game-band" id="game" aria-labelledby="game-h">
   <div class="opps-card game-card">
     <div class="opps-text">
       <p class="opps-kicker">A free classroom game I built</p>
@@ -20,18 +40,13 @@
     </a>
   </div>
 </section>
-<section class="wrap">
-  <ol class="entries">
-    {% for t in teaching %}
-    <li class="entry">
-      <span class="entry-year">{{ t.date.year }}</span>
-      <div class="entry-main">
-        <span class="entry-kind">{{ t.type }}, {{ t.location }}</span>
-        <a class="entry-title" href="{{ t.url }}">{{ t.title }}</a>
-        <span class="entry-venue">{{ t.venue }}</span>
-      </div>
-    </li>
-    {% endfor %}
-  </ol>
+{# Short videos: read from the 21st-century-stats project when the page opens, so new ones appear by themselves.
+   Only forest ("nature") and economics ("money") videos are shown. To hide one, add its YouTube id to data-hide. #}
+<section class="wrap teach-part" id="videos" aria-labelledby="videos-h" data-list="https://raw.githubusercontent.com/Nishani53/21st-century-stats/main/posted.json" data-kinds="nature money" data-hide="" data-max="8" hidden>
+  <h2 id="videos-h">Short videos</h2>
+  <p class="teach-note">Forests and economics in under a minute, to start a class discussion. A computer program makes them from World Bank and UN data, and each video names its source.</p>
+  <ul class="shorts"></ul>
+  <p class="teach-note"><a href="https://www.youtube.com/@21StCenturyStats">All videos on YouTube</a></p>
 </section>
 {% endblock %}
+{% block scripts %}<script src="/assets/shorts.js?v={{ asset_version }}" defer></script>{% endblock %}
