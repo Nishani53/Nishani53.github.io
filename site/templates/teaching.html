@@ -1,62 +1,82 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="page-head wrap">
+{# Outlines of the three states, from the US Census (us-atlas). A new course in another state shows without an outline. #}
+{% set shapes = {"Maine": {"d": "M65,174L62,171L62,169L62,168L58,164L58,162L58,159L58,156L58,155L57,145L57,142L56,115L55,90L57,89L57,88L59,90L59,91L60,92L61,93L62,90L62,87L62,86L63,85L64,85L65,87L67,87L67,86L65,83L65,82L67,78L68,77L69,76L70,76L71,75L74,73L73,71L75,69L77,67L78,66L77,65L76,65L76,62L77,61L76,61L77,59L78,57L76,56L78,52L79,52L78,50L80,49L81,47L82,47L84,36L105,6L106,6L109,7L110,7L109,9L110,14L110,15L114,17L116,16L118,15L121,15L122,13L125,12L127,13L127,11L129,10L131,10L134,11L134,12L137,15L141,19L141,20L143,22L143,40L144,63L144,65L144,66L143,68L144,70L143,71L143,76L145,76L146,76L146,77L148,78L151,79L153,78L153,81L153,82L152,82L151,83L152,85L153,87L152,90L151,91L154,95L155,97L157,96L157,94L159,95L160,95L162,97L162,99L161,99L162,100L164,104L165,105L165,109L164,110L163,110L163,111L159,115L157,116L158,116L156,117L157,115L156,113L154,114L155,115L154,117L153,116L151,118L150,118L149,118L149,119L151,121L149,122L148,121L147,119L146,119L145,121L144,119L143,121L142,121L142,123L141,123L140,124L140,123L138,125L138,124L136,127L135,126L135,124L134,125L133,125L133,127L132,129L133,130L129,131L127,130L125,126L126,125L128,124L127,123L126,124L126,123L125,123L125,125L125,123L123,125L123,126L122,127L124,129L124,131L121,133L122,134L121,135L122,136L122,139L120,139L120,136L120,134L118,133L118,131L119,129L118,128L118,127L117,127L116,127L116,124L117,122L117,121L116,120L115,122L114,123L113,122L112,123L111,123L112,126L112,127L111,128L110,130L109,133L108,135L110,136L109,137L110,139L109,140L106,140L105,142L103,142L103,144L102,145L102,143L103,142L102,141L102,142L101,143L101,140L99,141L99,142L98,144L97,145L96,144L96,145L95,146L93,145L93,147L92,146L91,149L88,150L87,148L86,147L85,149L84,150L82,150L81,151L79,151L79,153L78,154L79,155L78,156L77,155L75,156L74,158L74,160L74,161L73,162L73,163L71,164L70,164L69,164L68,167L69,168L67,171L66,174Z", "dot": [119.8, 106.1]}, "Oregon": {"d": "M32,14L34,13L35,15L35,17L36,18L39,18L42,16L43,16L48,20L49,22L51,25L51,27L51,28L51,30L52,33L52,34L52,36L55,38L59,39L60,39L62,39L63,40L65,40L67,39L69,39L74,36L75,35L77,34L78,35L81,34L84,33L85,34L87,35L89,34L92,35L93,38L94,38L96,36L99,36L100,36L101,35L105,34L107,33L109,33L111,35L113,34L116,34L118,33L119,32L121,31L124,30L128,29L132,29L133,27L134,26L136,27L142,26L144,26L146,26L148,24L149,23L164,23L187,23L202,23L204,27L205,28L206,30L208,30L209,31L211,31L212,33L212,35L213,36L214,38L212,41L212,43L211,44L209,49L209,50L208,51L207,55L206,56L205,58L204,59L204,61L204,63L204,65L202,67L202,68L199,69L198,72L197,75L196,77L194,79L195,81L194,82L195,84L195,86L196,87L198,86L199,88L201,87L201,89L203,90L203,91L202,92L201,93L201,94L202,95L202,97L201,99L201,101L200,101L200,103L200,166L184,166L159,167L157,167L143,167L123,167L115,167L96,167L86,166L72,166L68,166L59,166L55,166L45,166L42,166L37,166L30,166L29,167L15,166L13,165L11,163L11,161L11,160L10,158L10,157L9,155L9,151L10,147L10,143L8,141L7,141L6,137L7,134L8,131L9,129L9,127L10,125L10,122L10,121L11,119L12,118L14,114L15,108L16,99L17,92L17,87L17,86L18,80L18,78L19,72L19,69L18,68L19,65L20,58L21,55L21,50L21,48L21,44L21,42L21,41L22,36L22,33L21,32L21,29L21,27L20,25L22,24L22,21L20,15L23,17L24,17L24,16L26,16L26,15L28,16L29,15L30,15Z", "dot": [39.3, 75.9]}, "Michigan": {"d": "M102,172L104,171L106,169L109,162L111,159L112,156L113,153L114,149L114,148L114,145L114,142L114,137L113,134L110,129L110,126L109,123L107,120L107,119L109,116L110,115L110,113L109,110L108,108L108,107L110,106L112,102L113,99L113,96L114,93L113,90L113,89L115,88L117,88L117,85L117,83L118,83L119,83L120,81L121,82L123,82L123,81L124,79L125,78L126,76L127,75L128,74L128,75L127,76L127,77L128,79L126,81L127,80L127,82L126,82L126,84L126,87L127,87L128,83L129,81L129,80L129,84L128,85L127,87L128,87L129,86L129,85L131,82L131,80L131,79L132,77L131,75L132,72L133,71L134,71L135,70L136,69L138,69L140,69L141,69L141,68L138,67L137,66L137,63L138,61L139,61L140,59L140,58L139,58L143,58L144,57L148,59L150,61L151,60L152,61L153,61L155,61L157,64L158,65L159,66L161,66L162,66L164,68L166,68L168,70L170,70L172,72L173,72L172,73L173,75L174,76L175,79L174,79L172,78L171,79L172,82L172,83L174,84L174,85L174,87L175,88L175,90L174,92L174,93L174,96L174,99L173,100L172,101L170,101L169,102L169,105L169,107L167,108L167,109L163,109L162,110L162,112L161,115L161,116L162,118L163,119L164,118L164,119L166,120L166,121L167,120L169,117L170,117L171,117L170,116L171,114L172,112L172,114L173,113L174,112L172,111L174,111L175,111L175,110L177,110L179,109L180,108L182,107L183,108L185,108L186,109L187,112L188,113L189,116L189,121L190,125L190,131L191,135L193,137L193,138L192,140L191,143L192,144L191,147L190,149L189,150L188,150L187,151L187,150L187,149L187,148L188,147L187,146L186,146L185,147L184,148L185,149L185,150L184,150L183,151L183,153L183,155L181,156L179,157L178,159L178,162L178,163L177,164L177,165L175,166L175,167L174,167L174,169L173,169L171,171L172,173L171,173L165,173L152,174L143,174L143,172L137,172L123,172L108,172ZM27,34L29,33L30,33L33,31L35,30L38,28L39,27L40,26L43,26L44,26L46,25L48,25L51,24L54,21L55,21L57,20L58,19L59,18L60,16L61,16L64,14L65,13L67,12L68,10L69,9L74,7L78,6L81,6L83,7L83,8L82,8L81,9L80,9L78,9L79,10L76,12L74,14L73,15L72,16L71,18L70,18L70,20L69,21L68,21L67,26L68,27L67,28L68,28L69,26L70,24L70,25L72,23L74,22L73,23L73,24L71,26L74,23L76,23L77,23L79,23L80,24L81,24L82,25L83,26L84,26L86,27L86,29L87,30L88,31L89,32L90,33L90,35L91,36L93,36L96,36L98,35L99,37L100,37L102,38L102,36L104,37L104,36L104,34L105,34L106,35L105,36L106,37L108,35L111,33L116,30L117,31L121,30L124,30L127,30L129,30L134,28L136,28L138,28L140,28L139,30L139,33L139,34L138,35L139,36L140,36L141,36L141,37L142,37L143,37L146,36L147,36L148,37L148,38L149,37L150,38L151,36L152,35L154,36L155,36L155,35L157,35L158,36L157,38L157,41L158,44L155,44L155,45L156,46L156,45L157,45L158,46L159,47L158,48L160,50L161,50L163,51L163,50L164,51L165,50L164,48L165,48L168,48L169,48L170,50L171,51L170,53L169,53L167,52L165,53L162,52L160,52L158,51L153,52L152,53L149,51L148,50L147,50L146,49L146,50L146,51L145,52L145,53L145,55L143,54L141,53L141,52L139,50L136,49L135,49L133,48L131,48L130,48L129,48L127,50L126,52L125,52L122,51L121,52L120,52L120,53L119,52L117,52L115,52L113,52L112,53L112,55L111,57L110,57L110,58L108,58L107,59L106,59L106,60L106,61L106,62L104,61L104,60L105,60L105,59L106,58L106,57L107,57L108,55L107,54L105,56L102,55L103,56L102,57L101,59L99,60L98,59L98,58L98,56L98,55L97,56L96,59L97,59L94,61L92,64L91,68L90,69L88,72L85,76L86,77L84,77L84,76L83,75L83,74L84,71L85,70L84,69L82,70L80,70L80,69L80,68L80,67L81,66L82,65L81,64L82,63L81,61L82,60L81,59L80,59L80,58L78,58L77,57L76,57L74,56L76,55L75,54L75,53L72,52L71,52L69,51L67,51L67,50L65,50L65,51L64,51L63,50L62,50L61,50L55,46L33,41L33,40L31,36L29,35L28,35Z", "dot": [150, 144.9]}} %}
+<section class="page-head wrap teach-head">
+  <div>
   <h1>Teaching</h1>
-  <p class="lede">Teaching assistant for graduate and undergraduate courses in forest economics and operations.</p>
+  <p class="lede">Teaching assistant for graduate and undergraduate courses in forest economics and operations. I also build free tools that let students try an idea before they calculate it.</p>
   <div class="teach-nav" role="navigation" aria-label="On this page">
     <a class="filter" href="#courses">Courses</a>
-    <a class="filter" href="#game">Classroom game</a>
-    <a class="filter" href="#time-twin">Data tool</a>
+    <a class="filter" href="#game">When would you cut?</a>
+    <a class="filter" href="#time-twin">Time Twin</a>
     <a class="filter" href="#videos" id="videos-link" hidden>Short videos</a>
   </div>
-</section>
-<section class="wrap teach-part" id="courses" aria-labelledby="courses-h">
-  <h2 id="courses-h">Courses</h2>
-  <ol class="entries">
+  </div>
+  <div class="teach-courses" id="courses" role="region" aria-labelledby="courses-h">
+  <h2 id="courses-h">{{ ["No", "One", "Two", "Three", "Four", "Five", "Six"][teaching|length] if teaching|length < 7 else teaching|length }} courses, three forest states</h2>
+  <ol class="states">
     {% for t in teaching %}
-    <li class="entry">
-      <span class="entry-year">{{ t.date.year }}</span>
-      <div class="entry-main">
-        <span class="entry-kind">{{ t.type }}, {{ t.location }}</span>
-        <a class="entry-title" href="{{ t.url }}">{{ t.title }}</a>
-        <span class="entry-venue">{{ t.venue }}</span>
-      </div>
+    {% set s = shapes.get(t.location.split(", ")[-1]) %}
+    <li style="--i:{{ loop.index0 }}">
+      {% if s %}<svg viewBox="0 0 220 180" aria-hidden="true"><path pathLength="1" d="{{ s.d }}"/><circle cx="{{ s.dot[0] }}" cy="{{ s.dot[1] }}" r="6"/></svg>{% endif %}
+      <p class="states-when">{{ t.date.year }}, {{ t.location }}</p>
+      <h3><a href="{{ t.url }}">{{ t.title }}</a></h3>
+      <p class="states-where">{{ t.venue }}</p>
     </li>
     {% endfor %}
   </ol>
+  </div>
 </section>
-<section class="wrap game-band" id="game" aria-labelledby="game-h">
-  <div class="opps-card game-card">
-    <div class="opps-text">
-      <p class="opps-kicker">A free classroom game I built</p>
-      <h2 id="game-h">Canopy &amp; Capital</h2>
-      <p>A browser game for forest economics and management labs. Student teams decide when to harvest and how to spend a budget, then see how close they came to the best possible answer, and why. Lecturers create class codes, see answer keys and download Excel workbooks. No sign-up.</p>
-      <div class="game-actions">
-        <a class="opps-cta" href="/forest-economics/">Play the game <span aria-hidden="true">→</span></a>
-        <a class="game-link" href="/forest-economics/lecturer.html">Lecturer tools</a>
-      </div>
+
+<section class="cut-band" id="game" aria-labelledby="game-h">
+  <div class="wrap cut">
+    <div class="cut-text">
+      <h2 id="game-h">When would you cut?</h2>
+      <p>Plant a forest and watch it grow. Every year the wood is worth more, but money later is worth less than money now, and the land is waiting for the next trees. Press the button when you think the time is right.</p>
     </div>
-    <a class="game-shot" href="/forest-economics/" tabindex="-1" aria-hidden="true">
-      <img src="/images/teaching/canopy-capital.jpg" alt="" width="1269" height="747" loading="lazy">
-    </a>
+    <div class="cut-do">
+      <div class="cut-actions">
+        <button type="button" class="btn gold" id="cut-go">Plant the forest</button>
+        <span class="cut-age" aria-hidden="true"><b id="cut-age">0</b> years</span>
+        <span class="cut-age" aria-hidden="true"><b id="cut-value">$0</b> of wood per hectare</span>
+      </div>
+      <p class="cut-said" id="cut-said" role="status"></p>
+    </div>
+    <div class="cut-scene">
+      <svg id="cut-svg" viewBox="0 0 640 380" role="img" aria-label="A planted forest that grows until you cut it"></svg>
+    </div>
+    <div class="cut-more">
+      <p>This is a small taste of <strong>Canopy &amp; Capital</strong>, a free browser game I built for forest economics and management labs. Student teams decide when to harvest and how to spend a budget, then see how close they came to the best possible answer, and why. Lecturers create class codes, see answer keys and download Excel workbooks. No sign-up.</p>
+      <p class="cut-links"><a class="btn" href="/forest-economics/">Play the full game</a> <a class="btn ghost" href="/forest-economics/lecturer.html">Lecturer tools</a></p>
+    </div>
   </div>
 </section>
-<section class="wrap teach-part tool" id="time-twin" aria-labelledby="twin-h">
-  <div>
-    <h2 id="twin-h">Time Twin</h2>
-    <p>Pick a country and find its twin in time: the country and year whose income, health, families and farming look most like it today. Built from World Bank data for 176 countries.</p>
-    <p>A question for class: what makes two countries similar, and does a similar past mean a similar future?</p>
-    <p class="tool-links"><a href="/time-twin/">Open Time Twin</a> <a href="https://github.com/Nishani53/time-twin">Method and code</a></p>
+
+<section class="twin-band" id="time-twin" aria-labelledby="twin-h">
+  <div class="wrap">
+    <div class="twin-top">
+      <h2 id="twin-h">Every country has a twin in time</h2>
+      <p>Time Twin compares a country today with every other country's past, and finds the year that looks most like it. A question for class: does a similar past mean a similar future?</p>
+    </div>
+    <div class="twin-stage" id="twin-stage">
+      <svg id="twin-map" viewBox="0 0 1000 480" role="img" aria-label="World map with a line from a country to its twin"></svg>
+      <div class="twin-card" id="twin-card" aria-live="off"></div>
+    </div>
+    <p class="twin-links"><a class="btn gold" id="twin-open" href="/time-twin/">Open Time Twin</a> <button type="button" class="twin-pause" id="twin-pause" hidden>Pause</button> <span class="twin-hint">Choose any country on the map. Data: World Bank.</span></p>
   </div>
-  <a class="tool-shot" href="/time-twin/" tabindex="-1" aria-hidden="true"><img src="/images/teaching/time-twin.jpg" alt="" width="1100" height="720" loading="lazy"></a>
 </section>
+
 {# Short videos: read from the 21st-century-stats project when the page opens, so new ones appear by themselves.
    Only forest ("nature") and economics ("money") videos are shown. To hide one, add its YouTube id to data-hide. #}
-<section class="wrap teach-part" id="videos" aria-labelledby="videos-h" data-list="https://raw.githubusercontent.com/Nishani53/21st-century-stats/main/posted.json" data-kinds="nature money" data-hide="" data-max="8" hidden>
+<section class="wrap teach-part teach-videos" id="videos" aria-labelledby="videos-h" data-list="https://raw.githubusercontent.com/Nishani53/21st-century-stats/main/posted.json" data-kinds="nature money" data-hide="" data-max="8" hidden>
+  <div>
   <h2 id="videos-h">Short videos</h2>
   <p class="teach-note">Forests and economics in under a minute, to start a class discussion. A computer program makes them from World Bank and UN data, and each video names its source.</p>
-  <ul class="shorts"></ul>
   <p class="teach-note"><a href="https://www.youtube.com/@21StCenturyStats">All videos on YouTube</a></p>
+  </div>
+  <ul class="shorts"></ul>
 </section>
 {% endblock %}
-{% block scripts %}<script src="/assets/shorts.js?v={{ asset_version }}" defer></script>{% endblock %}
+{% block scripts %}<script src="/assets/shorts.js?v={{ asset_version }}" defer></script>
+<script src="/assets/teach.js?v={{ asset_version }}" defer></script>{% endblock %}
