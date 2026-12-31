@@ -838,6 +838,12 @@ body.lb-open, body.pal-open { overflow: hidden; }
 .teach-part { margin-bottom: 64px; }
 .teach-part > h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 14px; }
 .teach-note { margin: 0 0 22px; max-width: 44em; color: var(--ink-soft); }
+.tool { display: grid; grid-template-columns: 1fr min(42%, 440px); gap: 24px 48px; align-items: center; }
+.tool h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 14px; }
+.tool-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font: 600 1rem var(--display); }
+.tool-shot { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line, rgba(0, 0, 0, .14)); }
+.tool-shot img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) { .tool { grid-template-columns: 1fr; } }
 .shorts { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 26px 22px; }
 .shorts li { max-width: 280px; }
 .short { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
