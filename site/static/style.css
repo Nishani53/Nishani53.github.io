@@ -24,7 +24,7 @@
   --sea: #f3f7f8;
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --wrap: 1200px;
+  --wrap: clamp(1200px, 77vw, 1480px);   /* wider on big screens, the same as before on laptops */
   --shadow: 0 1px 2px rgba(16, 38, 31, .06), 0 12px 32px -12px rgba(16, 38, 31, .18);
   color-scheme: light;
 }
@@ -646,8 +646,8 @@ body.lb-open, body.pal-open { overflow: hidden; }
 .latest-all { font: 600 .98rem var(--display); color: var(--forest); text-decoration: none; white-space: nowrap; }
 .latest-all:hover { text-decoration: underline; }
 @media (max-width: 1000px) {
-  .latest-inner { grid-template-columns: 1fr; gap: 12px; }
-  .latest-list { grid-template-columns: 1fr; gap: 6px; }
+  .latest-inner { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .latest-list { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
 
 /* ---------- news and media page ---------- */
@@ -857,3 +857,13 @@ body.lb-open, body.pal-open { overflow: hidden; }
 @media (max-width: 560px) { .shorts { grid-template-columns: 1fr 1fr; gap: 22px 14px; } .short-title { font-size: 1rem; } .short-pic { border-radius: 16px; } }
 @media (max-width: 560px) { .foot-links, .site-foot ul { column-gap: 18px; } footer a { overflow-wrap: anywhere; font-size: .94em; } }
 @media (max-width: 560px) { .shorts li:has(.playing) { grid-column: 1 / -1; max-width: 340px; margin: 0 auto; width: 100%; } }
+
+/* No single word alone on the last line of a heading. */
+h2, h3 { text-wrap: balance; }
+
+/* Phones: the strip of nine faces fits the screen. */
+@media (max-width: 640px) {
+  .pstrip { flex-direction: column; align-items: flex-start; gap: 14px; border-radius: 28px; padding: 20px; }
+  .pstrip-faces { max-width: 100%; }
+  .pface { flex: 0 1 48px; min-width: 0; width: 48px; height: auto; aspect-ratio: 1; }
+}
