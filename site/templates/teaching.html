@@ -10,7 +10,7 @@
     <a class="filter" href="#courses">Courses</a>
     <a class="filter" href="#game">When would you cut?</a>
     <a class="filter" href="#time-twin">Time Twin</a>
-    <a class="filter" href="#videos" id="videos-link" hidden>Short videos</a>
+    <a class="filter" href="#videos" id="videos-link" hidden>Videos</a>
   </div>
   </div>
   <div class="teach-courses" id="courses" role="region" aria-labelledby="courses-h">
@@ -67,15 +67,18 @@
   </div>
 </section>
 
-{# Short videos: read from the 21st-century-stats project when the page opens, so new ones appear by themselves.
-   Only forest ("nature") and economics ("money") videos are shown. To hide one, add its YouTube id to data-hide. #}
-<section class="wrap teach-part teach-videos" id="videos" aria-labelledby="videos-h" data-list="https://raw.githubusercontent.com/Nishani53/21st-century-stats/main/posted.json" data-kinds="nature money" data-hide="" data-max="8" hidden>
+{# Videos: read from the 21st-century-stats project when the page opens, so new ones appear by themselves.
+   Shorts: only forest ("nature") and economics ("money") are shown. Long videos: all of them. To hide one, add its YouTube id to data-hide. #}
+<section class="wrap teach-part teach-videos" id="videos" aria-labelledby="videos-h" data-from="https://raw.githubusercontent.com/Nishani53/21st-century-stats/main/" data-kinds="nature money" data-hide="" data-max="6" data-max-long="3" hidden>
   <div>
-  <h2 id="videos-h">Short videos</h2>
-  <p class="teach-note">Forests and economics in under a minute, to start a class discussion. A computer program makes them from World Bank and UN data, and each video names its source.</p>
-  <p class="teach-note"><a href="https://www.youtube.com/@21StCenturyStats">All videos on YouTube</a></p>
+  <h2 id="videos-h">Videos</h2>
+  <p class="teach-note">Short questions about forests and economics, and longer stories of countries, to start a class discussion. Press play to watch here. A computer program makes them from World Bank and UN data, and each video names its source.</p>
+  <p class="watch-on"><a class="btn" href="https://www.youtube.com/@21StCenturyStats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12c0 1.300.1 2.600.4 3.800a3 3 0 0 0 2.100 2.100c1.900.5 7.900.5 7.900.5s6 0 7.900-.5a3 3 0 0 0 2.100-2.100c.300-1.200.400-2.500.400-3.800s-.1-2.600-.4-3.800zM10 15.200V8.800l5.200 3.200z"/></svg>YouTube</a> <a class="btn" href="https://www.tiktok.com/@21stcenturystats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h-3.200v12.300a2.600 2.600 0 1 1-2.600-2.600c.3 0 .5 0 .8.1V9.500a5.900 5.900 0 1 0 5 5.800V9a7.300 7.300 0 0 0 4.200 1.300V7.100A4.200 4.200 0 0 1 16 3z"/></svg>TikTok</a></p>
   </div>
-  <ul class="shorts"></ul>
+  <div class="video-groups">
+  <div class="video-group" hidden><h3>Stories of countries, about 5 minutes</h3><ul class="shorts longs"></ul></div>
+  <div class="video-group" hidden><h3>Under a minute</h3><ul class="shorts brief"></ul></div>
+  </div>
 </section>
 {% endblock %}
 {% block scripts %}<script src="/assets/shorts.js?v={{ asset_version }}" defer></script>
